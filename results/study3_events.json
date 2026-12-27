@@ -1,0 +1,51 @@
+{
+  "delay_model_B2bit": {
+    "events": 38589.33568904594,
+    "events_h1": 13128.932862190813,
+    "events_h2": 25460.402826855123,
+    "baseline_updates": 51200.0,
+    "saved_fraction": 0.24630203732332145,
+    "state_words_per_inference": 20786.398851590107,
+    "skipped_updates": 12610.66431095406
+  },
+  "LIF": {
+    "h1_events": 18052.282685512368,
+    "h2_events": 35002.69964664311,
+    "events": 53054.98233215547,
+    "baseline_updates": 70400.0,
+    "saved_fraction": 0.24637809187279158,
+    "state_words_per_inference": 28086.01987632509,
+    "skipped_updates": 17345.017667844528
+  },
+  "MC": {
+    "h1_events": 18052.282685512368,
+    "h2_events": 35020.89045936396,
+    "events": 53073.17314487633,
+    "baseline_updates": 70400.0,
+    "saved_fraction": 0.24611969964664304,
+    "state_words_per_inference": 212292.6925795053,
+    "skipped_updates": 17326.82685512367
+  },
+  "merged_comm_LIF_MC": {
+    "LIF": {
+      "groups": 6746237,
+      "packets": 209133347,
+      "hops": 845666386,
+      "comm_merged_uJ": 1.307346444787986,
+      "used_cores": 32
+    },
+    "MC": {
+      "groups": 6879219,
+      "packets": 213255789,
+      "hops": 864338398,
+      "comm_merged_uJ": 1.3362121877208482,
+      "used_cores": 32
+    }
+  },
+  "notes": {
+    "3c": "event = neuron receives >=1 arriving spike (weights of all connections are non-zero); closed-form decay cost not counted",
+    "delay arrival": "t0 + 1 + d_ij, d from effective_delays() (row i target, col j source)",
+    "state words": "per-core rounding: sum_c ceil(u_c(t)*d_state/2) with the placements of study3_baseline.py",
+    "3d LIF/MC": "Study 2B merged rule on the Study 1 8x8 sequential placement (n_total 724); one packet per (sample, step, source core with >=1 hidden2 spike) to each other hidden2-holding core"
+  }
+}

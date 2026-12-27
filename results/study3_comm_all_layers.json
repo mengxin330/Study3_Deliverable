@@ -1,0 +1,59 @@
+{
+  "delay_model_B2bit": {
+    "unmerged": {
+      "spikes_h1": 3643685,
+      "spikes_h2": 10618634,
+      "hops": 4201563864,
+      "comm_uJ": 6.495350496466432
+    },
+    "merged": {
+      "groups_h1": 2777912,
+      "groups_h2": 6213292,
+      "hops": 2625117539,
+      "comm_uJ": 4.058264746687279
+    },
+    "placement": "h1 64x4, h2 mix90 (54), out 61-63",
+    "targets": {
+      "h1": "cores holding hidden2",
+      "h2": "cores holding hidden2 or out"
+    }
+  },
+  "LIF": {
+    "unmerged": {
+      "spikes_h1": 10433430,
+      "spikes_h2": 21103318,
+      "hops": 2379856216,
+      "comm_uJ": 3.6791063409893994
+    },
+    "merged": {
+      "groups_h1": 5061934,
+      "groups_h2": 6746237,
+      "hops": 1117008549,
+      "comm_uJ": 1.7268241702738516
+    },
+    "placement": "Study 1 sequential (724 neurons, 64 cores)",
+    "targets": {
+      "h1": "cores holding hidden2",
+      "h2": "cores holding out"
+    }
+  },
+  "MC": {
+    "unmerged": {
+      "spikes_h1": 13840814,
+      "spikes_h2": 21641272,
+      "hops": 3109663104,
+      "comm_uJ": 4.807341371024735
+    },
+    "merged": {
+      "groups_h1": 5809029,
+      "groups_h2": 6879219,
+      "hops": 1278426803,
+      "comm_uJ": 1.9763665240724382
+    },
+    "placement": "Study 1 sequential (724 neurons, 64 cores)",
+    "targets": {
+      "h1": "cores holding hidden2",
+      "h2": "cores holding out"
+    }
+  }
+}

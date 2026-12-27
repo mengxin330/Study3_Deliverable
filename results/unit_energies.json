@@ -1,0 +1,39 @@
+{
+  "study": "Study 3 Step 2 - unit energies",
+  "process_nm": 45,
+  "tool": "CACTI 7.0, HewlettPackard/cacti (official; commit 1ffd8df) and PMSeitzer/cacti mirror; built with g++ 16.1 (msys64 ucrt64), run on Windows",
+  "source": "https://github.com/HewlettPackard/cacti",
+  "source_note": "The two repositories differ only in nuca.cc; the HP-official outputs and the mirror outputs are identical (see cacti/*.official.out and cacti/*.out).",
+  "cacti_configs": "cacti/",
+  "temperature_K": 360,
+  "temperature_note": "Adopted 360 K (~87 C): the CACTI sample-config default (cache.cfg) and close to the common 85 C leakage-spec temperature; conservative. 300 K values kept for sensitivity: access energy unchanged, leakage ~2.3x lower.",
+  "label": "simulated",
+  "note": "CACTI scratch-RAM ('ram' cache type, no tag array), 1 read-write port, block size 8 bytes (64-bit), associativity 1, 30:1:100000:100000:100000:100000 design objective, UCA bank count 1.",
+  "sram_8KB_64bit": {
+    "size_bytes": 8192,
+    "word_bytes": 8,
+    "word_bits": 64,
+    "temperature_K": 360,
+    "read_pJ_per_access": 7.19637,
+    "write_pJ_per_access": 7.39339,
+    "access_time_ns": 0.293631,
+    "leakage_mW_360K": 11.0621,
+    "leakage_mW_300K": 4.82461
+  },
+  "register_file_256B": {
+    "size_bytes": 256,
+    "word_bytes": 8,
+    "word_bits": 64,
+    "temperature_K": 360,
+    "read_pJ_per_access": 1.39656,
+    "write_pJ_per_access": 1.50818,
+    "access_time_ns": 0.16678,
+    "leakage_mW_360K": 0.383067,
+    "leakage_mW_300K": 0.16707,
+    "note": "modelled as CACTI scratch RAM 256 B (64-bit word); ~register-file proxy"
+  },
+  "compare_study1_prices": {
+    "E_ACC_pJ": 10.0,
+    "P_LEAK_nW_per_bit": 11.9
+  }
+}
