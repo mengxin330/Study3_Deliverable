@@ -118,6 +118,18 @@ def main():
             out.append(line)
         return out
 
+    def red_tbl(key):
+        out = ["| model | weights | 3a | 3b | 3c | 3d | 3e-a | 3e-b |",
+               "|---|---|---|---|---|---|---|---|"]
+        for r in rows:
+            st = r[key]
+            base = st["baseline"]
+            cells = [f"{100 * (base - st[k]) / base:.2f} % / {base / st[k]:.2f}×"
+                     for k in ("a3", "b3", "c3", "d3", "e3a", "e3b")]
+            out.append(f"| {names[r['model']]} | {r['weights']} | "
+                       + " | ".join(cells) + " |")
+        return out
+
     lines = [
         "# Study 3 - summary (target-core grouping, wsd)", "",
         "Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a). 300 K and "
@@ -129,9 +141,11 @@ def main():
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",
         "## 300 K, itrs-lstp", "",
-    ] + tbl("stages") + [
+    ] + tbl("stages") + ["", "**Reduction vs baseline (%) / ×**", ""] \
+      + red_tbl("stages") + [
         "", "## 360 K, itrs-lstp", "",
-    ] + tbl("stages_360K") + [""]
+    ] + tbl("stages_360K") + ["", "**Reduction vs baseline (%) / ×**", ""] \
+      + red_tbl("stages_360K") + [""]
 
     q = json.loads((MAIN / "study3_3e_queue.json").read_text(encoding="utf-8"))
     peak = np.load(MAIN / "study3_3e_queue_peak.npy")
