@@ -23,8 +23,12 @@ block size 8 bytes (64-bit word), associativity 1.
   `cacti/` (file map: `cacti/STUDY3_FILES.md`).
 - CACTI has no register-file model; the 256 B RF is modelled as a 256 B
   scratch RAM (64-bit word, 1 read-write port).
-- Cited unit prices (**characterized**, same as Study 1): E_AC = 0.9 pJ per
-  synaptic op, E_MAC = 4.6 pJ per neuron MAC, E_HOP = 3.5 pJ per hop.
+- Cited unit prices (**characterized**, same as Study 1), with sources:
+  - E_AC = 0.9 pJ per synaptic op — Horowitz 2014, Fig. 1.1.9 (45 nm, 0.9 V,
+    32-bit FP Add)
+  - E_MAC = 4.6 pJ per neuron MAC — Horowitz 2014, Fig. 1.1.9 (FP Add 0.9 +
+    FP Mult 3.7)
+  - E_HOP = 3.5 pJ per hop — Davies et al. 2018 (Loihi), Table 2
 - **Sensitivity**: 360 K, itrs-hp cells (CACTI): SRAM read 7.19637 / write
   7.39339 pJ, leakage 11.0621 mW per 8 KB bank; RF read 1.39656 / write
   1.50818 pJ, leakage 0.383067 mW per 256 B bank. These values are in

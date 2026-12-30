@@ -20,8 +20,10 @@ CACTI 7.0（[HewlettPackard/cacti](https://github.com/HewlettPackard/cacti)）�
 - **标签：simulated**（CACTI）。来源：CACTI 配置与输出在 `cacti/`（文件对照见 `cacti/STUDY3_FILES.md`）。
 - CACTI 没有 register-file 模型；256 B RF 用 256 B scratch RAM（64-bit 字、1 个
   读写端口）建模。
-- 引文单价（**characterized**，与 Study 1 相同）：E_AC = 0.9 pJ/突触操作、
-  E_MAC = 4.6 pJ/神经元 MAC、E_HOP = 3.5 pJ/hop。
+- 引文单价（**characterized**，与 Study 1 相同）及其来源：
+  - E_AC = 0.9 pJ/突触操作 — Horowitz 2014, Fig. 1.1.9（45 nm、0.9 V、32-bit FP Add）
+  - E_MAC = 4.6 pJ/神经元 MAC — Horowitz 2014, Fig. 1.1.9（FP Add 0.9 + FP Mult 3.7）
+  - E_HOP = 3.5 pJ/hop — Davies et al. 2018（Loihi）, Table 2
 - **Sensitivity**：360 K、itrs-hp（CACTI）：SRAM 读 7.19637 / 写 7.39339 pJ、漏电
   11.0621 mW 每 8 KB bank；RF 读 1.39656 / 写 1.50818 pJ、漏电 0.383067 mW 每 256 B
   bank。数值在 `results/unit_energies.json`，用于 sensitivity 表（§5.6）。
