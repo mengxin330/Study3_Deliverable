@@ -308,16 +308,16 @@ inference):
 **5.1 Summary table** — main configuration (target-core grouping, wsd), µJ per
 inference, every stage (3e shown for both read methods, a and b):
 
-| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
-|---|---|---|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 8.489 | 51.00 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 12.972 | 40.37 % | 1.68 |
-| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 6.304 | 29.07 % | 1.41 |
-| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 11.846 | 17.91 % | 1.22 |
-| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 9.385 | 44.85 % | 1.81 |
-| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 15.525 | 32.96 % | 1.49 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × | leak 360K | total 360K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 8.489 | 51.00 % | 2.04 | 0.006727 | 8.350 |
+| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 12.972 | 40.37 % | 1.68 | 0.006727 | 12.833 |
+| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 6.304 | 29.07 % | 1.41 | 0.008668 | 6.312 |
+| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 11.846 | 17.91 % | 1.22 | 0.008668 | 11.854 |
+| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 9.385 | 44.85 % | 1.81 | 0.011464 | 9.396 |
+| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 15.525 | 32.96 % | 1.49 | 0.011464 | 15.536 |
 
-(LIF/MC have no delay mechanism: 3e-a = 3e-b = 3d.)
+(LIF/MC have no delay mechanism: 3e-a = 3e-b = 3d. `leak 360K` is the leakage term at 360 K for 3e-a; `total 360K` is the 3e-a total at 360 K.)
 
 **5.2 Sensitivity: 360 K, itrs-lstp** — same main configuration, same cells,
 only the leakage changes:

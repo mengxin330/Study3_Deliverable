@@ -84,9 +84,13 @@ def main():
             rec = stages[f"{model}|target_group|{wcase}"]
             cur = stage_totals(rec, model, M)
             sens = stage_totals(rec, model, S)
+            f360 = scale(rec["e3"]["wsd"], "3e", "wsd", S, model,
+                         rec["baseline"]["t_inf_us"])
             rows.append(dict(model=model, weights=wcase,
                              stages={k: cur[k] for k in cur},
                              stages_360K={k: sens[k] for k in sens},
+                             leak_360K=f360["leak_uJ"],
+                             total_360K=f360["total_uJ"],
                              reduction_pct=(cur["baseline"] - cur["e3a"])
                              / cur["baseline"] * 100.0,
                              reduction_x=cur["baseline"] / cur["e3a"],
@@ -98,16 +102,20 @@ def main():
            "reduction % | reduction × |")
     sep = "|---|---|---|---|---|---|---|---|---|---|---|"
 
-    def tbl(key):
-        out = [hdr, sep]
+    def tbl(key, extra=False):
+        out = [hdr + (" leak 360K | total 360K |" if extra else ""),
+               sep + ("---|---|" if extra else "")]
         for r in rows:
             st = r[key]
-            out.append(f"| {names[r['model']]} | {r['weights']} | "
-                       + " | ".join(f"{st[k]:.3f}" for k in
-                                    ("baseline", "a3", "b3", "c3", "d3",
-                                     "e3a", "e3b"))
-                       + f" | {r['reduction_pct' if key == 'stages' else 'reduction_360K_pct']:.2f} %"
-                       + f" | {r['reduction_x' if key == 'stages' else 'reduction_360K_x']:.2f} |")
+            line = (f"| {names[r['model']]} | {r['weights']} | "
+                    + " | ".join(f"{st[k]:.3f}" for k in
+                                 ("baseline", "a3", "b3", "c3", "d3",
+                                  "e3a", "e3b"))
+                    + f" | {r['reduction_pct' if key == 'stages' else 'reduction_360K_pct']:.2f} %"
+                    + f" | {r['reduction_x' if key == 'stages' else 'reduction_360K_x']:.2f} |")
+            if extra:
+                line += f" {r['leak_360K']:.6f} | {r['total_360K']:.3f} |"
+            out.append(line)
         return out
 
     lines = [
@@ -121,7 +129,7 @@ def main():
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",
         "## Main: 300 K, itrs-lstp", "",
-    ] + tbl("stages") + [
+    ] + tbl("stages", extra=True) + [
         "", "## Sensitivity: 360 K, itrs-lstp", "",
     ] + tbl("stages_360K") + [""]
 
