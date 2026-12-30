@@ -280,9 +280,14 @@ local, no packet).
   unmerged count before 3d is 4,690.2 spikes × 53 = 248,581.1; hidden1 is not
   affected). Communication energy stays 3d's merged value.
 - **New total and leakage change** (main configuration, wsd): total
-  **8.344 / 12.827 µJ** (resident / SRAM R=4); 3e-a is 0.039 µJ above 3d
-  (window read +23,800 words); leakage **0.000593 → 0.000523 µJ** (RF banks
-  512 → 156). Method b: 8.489 / 12.972 µJ (leak 0.000775).
+  **8.344 / 12.827 µJ** (resident / SRAM R=4); 3e-a is 0.039 µJ above 3d.
+  Why: the delay reads are unchanged (237,200 words/inference) and the
+  target's residual window replaces its full-window read at the same word
+  count (102,400); the only net extra is the source-side window query at
+  offset D (23,800 words/inference → +0.039 µJ), while removing the 54 window
+  copies saves only 0.00007 µJ of leakage at 300 K LSTP. Leakage
+  **0.000593 → 0.000523 µJ** (RF banks 512 → 156). Method b: 8.489 / 12.972 µJ
+  (leak 0.000775).
 
 **After 3e, main configuration** (target-core grouping, wsd, method a; µJ per
 inference):
