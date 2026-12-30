@@ -98,36 +98,24 @@ def main():
                              / sens["baseline"] * 100.0,
                              reduction_360K_x=sens["baseline"] / sens["e3a"]))
     names = {"delay_model_B2bit": "delay (B 2-bit)", "LIF": "LIF", "MC": "MC"}
-    hdr = ("| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | "
-           "reduction % | reduction × |")
-    sep = "|---|---|---|---|---|---|---|---|---|---|---|"
 
-    def tbl(key, extra=False):
-        out = [hdr + (" leak 360K | total 360K |" if extra else ""),
-               sep + ("---|---|" if extra else "")]
-        for r in rows:
-            st = r[key]
-            line = (f"| {names[r['model']]} | {r['weights']} | "
-                    + " | ".join(f"{st[k]:.3f}" for k in
-                                 ("baseline", "a3", "b3", "c3", "d3",
-                                  "e3a", "e3b"))
-                    + f" | {r['reduction_pct' if key == 'stages' else 'reduction_360K_pct']:.2f} %"
-                    + f" | {r['reduction_x' if key == 'stages' else 'reduction_360K_x']:.2f} |")
-            if extra:
-                line += f" {r['leak_360K']:.6f} | {r['total_360K']:.3f} |"
-            out.append(line)
-        return out
-
-    def red_tbl(key):
-        out = ["| model | weights | 3a | 3b | 3c | 3d | 3e-a | 3e-b |",
-               "|---|---|---|---|---|---|---|---|"]
-        for r in rows:
-            st = r[key]
-            base = st["baseline"]
-            cells = [f"{100 * (base - st[k]) / base:.2f} % / {base / st[k]:.2f}×"
-                     for k in ("a3", "b3", "c3", "d3", "e3a", "e3b")]
-            out.append(f"| {names[r['model']]} | {r['weights']} | "
-                       + " | ".join(cells) + " |")
+    def comb_tbl():
+        out = ["| model | weights | T | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b |",
+               "|---|---|---|---|---|---|---|---|---|---|"]
+        for model in ("delay_model_B2bit", "LIF", "MC"):
+            for wc in ("resident", "sram_r4"):
+                r = next(x for x in rows
+                         if x["model"] == model and x["weights"] == wc)
+                for T, key in (("300 K", "stages"), ("360 K", "stages_360K")):
+                    st = r[key]
+                    base = st["baseline"]
+                    cells = [f"{base:.3f}"]
+                    for k in ("a3", "b3", "c3", "d3", "e3a", "e3b"):
+                        pct = 100.0 * (base - st[k]) / base
+                        x = base / st[k]
+                        cells.append(f"{st[k]:.3f} ({pct:.2f} % / {x:.2f}×)")
+                    out.append(f"| {names[model]} | {wc} | {T} | "
+                               + " | ".join(cells) + " |")
         return out
 
     lines = [
@@ -135,17 +123,14 @@ def main():
         "Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a). 300 K and "
         "360 K both use the itrs-lstp cells (CACTI, simulated); at 360 K only the "
         "leakage changes (read/write/access stay the same).",
+        "Each stage cell is: total uJ (reduction vs baseline: % / x).",
         "Weight leakage is included in both weight cases (separate column in the term table).",
         "LIF and MC have no delay mechanism: their 3e-a = 3e-b = 3d.",
         "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at "
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",
-        "## 300 K, itrs-lstp", "",
-    ] + tbl("stages") + ["", "**Reduction vs baseline (%) / ×**", ""] \
-      + red_tbl("stages") + [
-        "", "## 360 K, itrs-lstp", "",
-    ] + tbl("stages_360K") + ["", "**Reduction vs baseline (%) / ×**", ""] \
-      + red_tbl("stages_360K") + [""]
+        "## Summary (300 K and 360 K, itrs-lstp)", "",
+    ] + comb_tbl() + [""]
 
     q = json.loads((MAIN / "study3_3e_queue.json").read_text(encoding="utf-8"))
     peak = np.load(MAIN / "study3_3e_queue_peak.npy")

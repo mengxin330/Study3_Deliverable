@@ -318,72 +318,44 @@ inference):
 
 ## 5. Report
 
-**5.1 Summary table (300 K, itrs-lstp)** — target-core grouping, wsd, µJ per
-inference, every stage (3e shown for both read methods, a and b):
+**5.1 Summary table (itrs-lstp: 300 K and 360 K)** — target-core grouping, wsd,
+µJ per inference; each stage cell is: total (reduction vs baseline, % / ×):
 
-| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
-|---|---|---|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 8.489 | 51.00 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 12.972 | 40.37 % | 1.68 |
-| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 6.304 | 29.07 % | 1.41 |
-| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 11.846 | 17.91 % | 1.22 |
-| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 9.385 | 44.85 % | 1.81 |
-| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 15.525 | 32.96 % | 1.49 |
+| model | weights | T | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b |
+|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 300 K | 17.026 | 13.490 (20.77 % / 1.26×) | 10.821 (36.44 % / 1.57×) | 10.741 (36.91 % / 1.59×) | 8.304 (51.23 % / 2.05×) | 8.344 (51.00 % / 2.04×) | 8.489 (50.14 % / 2.01×) |
+| delay (B 2-bit) | resident | 360 K | 17.033 | 13.497 (20.76 % / 1.26×) | 10.828 (36.43 % / 1.57×) | 10.748 (36.90 % / 1.58×) | 8.311 (51.21 % / 2.05×) | 8.350 (50.98 % / 2.04×) | 8.499 (50.11 % / 2.00×) |
+| delay (B 2-bit) | sram_r4 | 300 K | 21.509 | 17.973 (16.44 % / 1.20×) | 15.304 (28.85 % / 1.41×) | 15.224 (29.22 % / 1.41×) | 12.787 (40.55 % / 1.68×) | 12.827 (40.37 % / 1.68×) | 12.972 (39.69 % / 1.66×) |
+| delay (B 2-bit) | sram_r4 | 360 K | 21.516 | 17.980 (16.44 % / 1.20×) | 15.311 (28.84 % / 1.41×) | 15.231 (29.21 % / 1.41×) | 12.794 (40.54 % / 1.68×) | 12.833 (40.36 % / 1.68×) | 12.982 (39.67 % / 1.66×) |
+| LIF | resident | 300 K | 8.888 | 8.888 (0.00 % / 1.00×) | 8.368 (5.85 % / 1.06×) | 8.256 (7.11 % / 1.08×) | 6.304 (29.07 % / 1.41×) | 6.304 (29.07 % / 1.41×) | 6.304 (29.07 % / 1.41×) |
+| LIF | resident | 360 K | 8.896 | 8.896 (0.00 % / 1.00×) | 8.376 (5.84 % / 1.06×) | 8.264 (7.10 % / 1.08×) | 6.312 (29.04 % / 1.41×) | 6.312 (29.04 % / 1.41×) | 6.312 (29.04 % / 1.41×) |
+| LIF | sram_r4 | 300 K | 14.430 | 14.430 (0.00 % / 1.00×) | 13.910 (3.60 % / 1.04×) | 13.798 (4.38 % / 1.05×) | 11.846 (17.91 % / 1.22×) | 11.846 (17.91 % / 1.22×) | 11.846 (17.91 % / 1.22×) |
+| LIF | sram_r4 | 360 K | 14.438 | 14.438 (0.00 % / 1.00×) | 13.918 (3.60 % / 1.04×) | 13.806 (4.37 % / 1.05×) | 11.854 (17.90 % / 1.22×) | 11.854 (17.90 % / 1.22×) | 11.854 (17.90 % / 1.22×) |
+| MC | resident | 300 K | 17.018 | 17.018 (0.00 % / 1.00×) | 13.095 (23.05 % / 1.30×) | 12.216 (28.22 % / 1.39×) | 9.385 (44.85 % / 1.81×) | 9.385 (44.85 % / 1.81×) | 9.385 (44.85 % / 1.81×) |
+| MC | resident | 360 K | 17.029 | 17.029 (0.00 % / 1.00×) | 13.105 (23.04 % / 1.30×) | 12.227 (28.20 % / 1.39×) | 9.396 (44.83 % / 1.81×) | 9.396 (44.83 % / 1.81×) | 9.396 (44.83 % / 1.81×) |
+| MC | sram_r4 | 300 K | 23.158 | 23.158 (0.00 % / 1.00×) | 19.235 (16.94 % / 1.20×) | 18.356 (20.74 % / 1.26×) | 15.525 (32.96 % / 1.49×) | 15.525 (32.96 % / 1.49×) | 15.525 (32.96 % / 1.49×) |
+| MC | sram_r4 | 360 K | 23.169 | 23.169 (0.00 % / 1.00×) | 19.246 (16.93 % / 1.20×) | 18.367 (20.73 % / 1.26×) | 15.536 (32.95 % / 1.49×) | 15.536 (32.95 % / 1.49×) | 15.536 (32.95 % / 1.49×) |
 
 (LIF/MC have no delay mechanism: 3e-a = 3e-b = 3d.)
 
-**Reduction vs baseline, each stage (300 K), % / ×**:
-
-| model | weights | 3a | 3b | 3c | 3d | 3e-a | 3e-b |
-|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 20.77 % / 1.26× | 36.44 % / 1.57× | 36.91 % / 1.59× | 51.23 % / 2.05× | 51.00 % / 2.04× | 50.14 % / 2.01× |
-| delay (B 2-bit) | sram_r4 | 16.44 % / 1.20× | 28.85 % / 1.41× | 29.22 % / 1.41× | 40.55 % / 1.68× | 40.37 % / 1.68× | 39.69 % / 1.66× |
-| LIF | resident | 0.00 % / 1.00× | 5.85 % / 1.06× | 7.11 % / 1.08× | 29.07 % / 1.41× | 29.07 % / 1.41× | 29.07 % / 1.41× |
-| LIF | sram_r4 | 0.00 % / 1.00× | 3.60 % / 1.04× | 4.38 % / 1.05× | 17.91 % / 1.22× | 17.91 % / 1.22× | 17.91 % / 1.22× |
-| MC | resident | 0.00 % / 1.00× | 23.05 % / 1.30× | 28.22 % / 1.39× | 44.85 % / 1.81× | 44.85 % / 1.81× | 44.85 % / 1.81× |
-| MC | sram_r4 | 0.00 % / 1.00× | 16.94 % / 1.20× | 20.74 % / 1.26× | 32.96 % / 1.49× | 32.96 % / 1.49× | 32.96 % / 1.49× |
-
-**5.2 Sensitivity (360 K, itrs-lstp)** — same configuration, same cells, only
-the leakage changes:
-
-| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
-|---|---|---|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.033 | 13.497 | 10.828 | 10.748 | 8.311 | 8.350 | 8.499 | 50.98 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.516 | 17.980 | 15.311 | 15.231 | 12.794 | 12.833 | 12.982 | 40.36 % | 1.68 |
-| LIF | resident | 8.896 | 8.896 | 8.376 | 8.264 | 6.312 | 6.312 | 6.312 | 29.04 % | 1.41 |
-| LIF | sram_r4 | 14.438 | 14.438 | 13.918 | 13.806 | 11.854 | 11.854 | 11.854 | 17.90 % | 1.22 |
-| MC | resident | 17.029 | 17.029 | 13.105 | 12.227 | 9.396 | 9.396 | 9.396 | 44.83 % | 1.81 |
-| MC | sram_r4 | 23.169 | 23.169 | 19.246 | 18.367 | 15.536 | 15.536 | 15.536 | 32.95 % | 1.49 |
-
-**Reduction vs baseline, each stage (360 K), % / ×**:
-
-| model | weights | 3a | 3b | 3c | 3d | 3e-a | 3e-b |
-|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 20.76 % / 1.26× | 36.43 % / 1.57× | 36.90 % / 1.58× | 51.21 % / 2.05× | 50.98 % / 2.04× | 50.11 % / 2.00× |
-| delay (B 2-bit) | sram_r4 | 16.44 % / 1.20× | 28.84 % / 1.41× | 29.21 % / 1.41× | 40.54 % / 1.68× | 40.36 % / 1.68× | 39.67 % / 1.66× |
-| LIF | resident | 0.00 % / 1.00× | 5.84 % / 1.06× | 7.10 % / 1.08× | 29.04 % / 1.41× | 29.04 % / 1.41× | 29.04 % / 1.41× |
-| LIF | sram_r4 | 0.00 % / 1.00× | 3.60 % / 1.04× | 4.37 % / 1.05× | 17.90 % / 1.22× | 17.90 % / 1.22× | 17.90 % / 1.22× |
-| MC | resident | 0.00 % / 1.00× | 23.04 % / 1.30× | 28.20 % / 1.39× | 44.83 % / 1.81× | 44.83 % / 1.81× | 44.83 % / 1.81× |
-| MC | sram_r4 | 0.00 % / 1.00× | 16.93 % / 1.20× | 20.73 % / 1.26× | 32.95 % / 1.49× | 32.95 % / 1.49× | 32.95 % / 1.49× |
-
-**5.3 Waterfall figures** — `figs/main/` / `figs/appendix/`, 12 figures: 6 main (delay target-core
+**5.2 Waterfall figures** — `figs/main/` / `figs/appendix/`, 12 figures: 6 main (delay target-core
 wsd; LIF/MC target-core ws) + 6 appendix. Each figure shows baseline → after
 3a → after 3b → after 3c → after 3d → after 3e (stage totals, with the delta to
 the previous stage). File names:
 `<model>__<grouping>__3b-<ws|wsd>__weights-<resident|sram_r4>.png`.
 
-**5.4 Energy-term table** — `results/appendix/study3_energy_terms.csv` (long table,
+**5.3 Energy-term table** — `results/appendix/study3_energy_terms.csv` (long table,
 128 rows: model, grouping, 3b scope, weight case, stage, each term, weight leak
 separately, total, rf_count, label) and `results/appendix/study3_energy_terms.md`
 (readable tables). The main-configuration per-stage tables are also in
 `results/main/study3_main_tables.md`; the full tables for every configuration are in
 Appendix A.
 
-**5.5 Two weight cases** — weights resident and weights in SRAM with reuse
+**5.4 Two weight cases** — weights resident and weights in SRAM with reuse
 R = 4, in every table and figure; weights are stored in both cases (weight
 leakage is a separate line); the two cases differ only in the weight read.
 
-**5.6 Labels** — every energy number is **projected**; unit prices are
+**5.5 Labels** — every energy number is **projected**; unit prices are
 **simulated** (CACTI, 300 K LSTP; 360 K LSTP sensitivity) or **characterized**
 (E_AC / E_MAC / E_HOP); SOP, spike, event, hop counts and model sizes are
 **measured**; t_inf is **projected**.
