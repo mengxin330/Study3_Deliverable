@@ -64,13 +64,15 @@ def scale(rec, stage, variant, p, model, t_inf):
 
 def stage_totals(rec, model, p):
     t_inf = rec["baseline"]["t_inf_us"]
+    e3b = rec["e3"].get("b_wsd", rec["e3"]["wsd"])
     return dict(
         baseline=scale(rec["baseline"], "baseline", "-", p, model, t_inf)["total_uJ"],
         a3=scale(rec["a3"], "3a", "-", p, model, t_inf)["total_uJ"],
         b3=scale(rec["b3"]["wsd"], "3b", "wsd", p, model, t_inf)["total_uJ"],
         c3=scale(rec["c3"]["wsd"], "3c", "wsd", p, model, t_inf)["total_uJ"],
         d3=scale(rec["d3"]["wsd"], "3d", "wsd", p, model, t_inf)["total_uJ"],
-        e3=scale(rec["e3"]["wsd"], "3e", "wsd", p, model, t_inf)["total_uJ"],
+        e3a=scale(rec["e3"]["wsd"], "3e", "wsd", p, model, t_inf)["total_uJ"],
+        e3b=scale(e3b, "3e", "wsd", p, model, t_inf)["total_uJ"],
     )
 
 
@@ -85,16 +87,16 @@ def main():
             rows.append(dict(model=model, weights=wcase,
                              stages={k: cur[k] for k in cur},
                              stages_360K={k: sens[k] for k in sens},
-                             reduction_pct=(cur["baseline"] - cur["e3"])
+                             reduction_pct=(cur["baseline"] - cur["e3a"])
                              / cur["baseline"] * 100.0,
-                             reduction_x=cur["baseline"] / cur["e3"],
-                             reduction_360K_pct=(sens["baseline"] - sens["e3"])
+                             reduction_x=cur["baseline"] / cur["e3a"],
+                             reduction_360K_pct=(sens["baseline"] - sens["e3a"])
                              / sens["baseline"] * 100.0,
-                             reduction_360K_x=sens["baseline"] / sens["e3"]))
+                             reduction_360K_x=sens["baseline"] / sens["e3a"]))
     names = {"delay_model_B2bit": "delay (B 2-bit)", "LIF": "LIF", "MC": "MC"}
-    hdr = ("| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | "
+    hdr = ("| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | "
            "reduction % | reduction × |")
-    sep = "|---|---|---|---|---|---|---|---|---|---|"
+    sep = "|---|---|---|---|---|---|---|---|---|---|---|"
 
     def tbl(key):
         out = [hdr, sep]
@@ -102,7 +104,8 @@ def main():
             st = r[key]
             out.append(f"| {names[r['model']]} | {r['weights']} | "
                        + " | ".join(f"{st[k]:.3f}" for k in
-                                    ("baseline", "a3", "b3", "c3", "d3", "e3"))
+                                    ("baseline", "a3", "b3", "c3", "d3",
+                                     "e3a", "e3b"))
                        + f" | {r['reduction_pct' if key == 'stages' else 'reduction_360K_pct']:.2f} %"
                        + f" | {r['reduction_x' if key == 'stages' else 'reduction_360K_x']:.2f} |")
         return out
@@ -113,6 +116,7 @@ def main():
         "360 K both use the itrs-lstp cells (CACTI, simulated); at 360 K only the "
         "leakage changes (read/write/access stay the same).",
         "Weight leakage is included in both weight cases (separate column in the term table).",
+        "LIF and MC have no delay mechanism: their 3e-a = 3e-b = 3d.",
         "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at "
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",

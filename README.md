@@ -305,29 +305,31 @@ inference):
 
 ## 5. Step 4 — report
 
-**5.1 Summary table** — main configuration (target-core grouping, wsd, method
-a), µJ per inference, every stage:
+**5.1 Summary table** — main configuration (target-core grouping, wsd), µJ per
+inference, every stage (3e shown for both read methods, a and b):
 
-| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
-|---|---|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 51.00 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 40.37 % | 1.68 |
-| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 29.07 % | 1.41 |
-| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 17.91 % | 1.22 |
-| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 44.85 % | 1.81 |
-| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 32.96 % | 1.49 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 8.489 | 51.00 % | 2.04 |
+| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 12.972 | 40.37 % | 1.68 |
+| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 6.304 | 29.07 % | 1.41 |
+| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 11.846 | 17.91 % | 1.22 |
+| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 9.385 | 44.85 % | 1.81 |
+| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 15.525 | 32.96 % | 1.49 |
+
+(LIF/MC have no delay mechanism: 3e-a = 3e-b = 3d.)
 
 **5.2 Sensitivity: 360 K, itrs-lstp** — same main configuration, same cells,
 only the leakage changes:
 
-| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
-|---|---|---|---|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.033 | 13.497 | 10.828 | 10.748 | 8.311 | 8.350 | 50.98 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.516 | 17.980 | 15.311 | 15.231 | 12.794 | 12.833 | 40.36 % | 1.68 |
-| LIF | resident | 8.896 | 8.896 | 8.376 | 8.264 | 6.312 | 6.312 | 29.04 % | 1.41 |
-| LIF | sram_r4 | 14.438 | 14.438 | 13.918 | 13.806 | 11.854 | 11.854 | 17.90 % | 1.22 |
-| MC | resident | 17.029 | 17.029 | 13.105 | 12.227 | 9.396 | 9.396 | 44.83 % | 1.81 |
-| MC | sram_r4 | 23.169 | 23.169 | 19.246 | 18.367 | 15.536 | 15.536 | 32.95 % | 1.49 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.033 | 13.497 | 10.828 | 10.748 | 8.311 | 8.350 | 8.499 | 50.98 % | 2.04 |
+| delay (B 2-bit) | sram_r4 | 21.516 | 17.980 | 15.311 | 15.231 | 12.794 | 12.833 | 12.982 | 40.36 % | 1.68 |
+| LIF | resident | 8.896 | 8.896 | 8.376 | 8.264 | 6.312 | 6.312 | 6.312 | 29.04 % | 1.41 |
+| LIF | sram_r4 | 14.438 | 14.438 | 13.918 | 13.806 | 11.854 | 11.854 | 11.854 | 17.90 % | 1.22 |
+| MC | resident | 17.029 | 17.029 | 13.105 | 12.227 | 9.396 | 9.396 | 9.396 | 44.83 % | 1.81 |
+| MC | sram_r4 | 23.169 | 23.169 | 19.246 | 18.367 | 15.536 | 15.536 | 15.536 | 32.95 % | 1.49 |
 
 **5.3 Waterfall figures** — `figs/main/` / `figs/appendix/`, 12 figures: 6 main (delay target-core
 wsd; LIF/MC target-core ws) + 6 appendix. Each figure shows baseline → after
