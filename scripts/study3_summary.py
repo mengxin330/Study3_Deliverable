@@ -99,23 +99,19 @@ def main():
                              reduction_360K_x=sens["baseline"] / sens["e3a"]))
     names = {"delay_model_B2bit": "delay (B 2-bit)", "LIF": "LIF", "MC": "MC"}
 
-    def comb_tbl():
-        out = ["| model | weights | T | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b |",
-               "|---|---|---|---|---|---|---|---|---|---|"]
-        for model in ("delay_model_B2bit", "LIF", "MC"):
-            for wc in ("resident", "sram_r4"):
-                r = next(x for x in rows
-                         if x["model"] == model and x["weights"] == wc)
-                for T, key in (("300 K", "stages"), ("360 K", "stages_360K")):
-                    st = r[key]
-                    base = st["baseline"]
-                    cells = [f"{base:.3f}"]
-                    for k in ("a3", "b3", "c3", "d3", "e3a", "e3b"):
-                        pct = 100.0 * (base - st[k]) / base
-                        x = base / st[k]
-                        cells.append(f"{st[k]:.3f} ({pct:.2f} % / {x:.2f}×)")
-                    out.append(f"| {names[model]} | {wc} | {T} | "
-                               + " | ".join(cells) + " |")
+    def tbl(key):
+        out = ["| model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b |",
+               "|---|---|---|---|---|---|---|---|---|"]
+        for r in rows:
+            st = r[key]
+            base = st["baseline"]
+            cells = [f"{base:.3f}"]
+            for k in ("a3", "b3", "c3", "d3", "e3a", "e3b"):
+                pct = 100.0 * (base - st[k]) / base
+                x = base / st[k]
+                cells.append(f"{st[k]:.3f} ({pct:.2f} % / {x:.2f}×)")
+            out.append(f"| {names[r['model']]} | {r['weights']} | "
+                       + " | ".join(cells) + " |")
         return out
 
     lines = [
@@ -129,8 +125,10 @@ def main():
         "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at "
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",
-        "## Summary (300 K and 360 K, itrs-lstp)", "",
-    ] + comb_tbl() + [""]
+        "## 300 K, itrs-lstp", "",
+    ] + tbl("stages") + [
+        "", "## 360 K, itrs-lstp", "",
+    ] + tbl("stages_360K") + [""]
 
     q = json.loads((MAIN / "study3_3e_queue.json").read_text(encoding="utf-8"))
     peak = np.load(MAIN / "study3_3e_queue_peak.npy")
