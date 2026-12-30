@@ -20,7 +20,7 @@ block size 8 bytes (64-bit word), associativity 1.
 | 256 B RF (scratch RAM, 64-bit) | 1.65919 | 1.82097 | 0.640975 | 6.58888e-6 mW | 3.217 pW |
 
 - **Label: simulated** (CACTI). Source: the CACTI configs and outputs are in
-  `cacti/`.
+  `cacti/` (file map: `cacti/STUDY3_FILES.md`).
 - CACTI has no register-file model; the 256 B RF is modelled as a 256 B
   scratch RAM (64-bit word, 1 read-write port).
 - Cited unit prices (**characterized**, same as Study 1): E_AC = 0.9 pJ per

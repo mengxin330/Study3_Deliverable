@@ -17,7 +17,7 @@ CACTI 7.0（[HewlettPackard/cacti](https://github.com/HewlettPackard/cacti)）�
 | 8 KB SRAM（64-bit 字） | 8.40586 | 9.00727 | 1.08366 | 0.000192114 mW | 2.931 pW |
 | 256 B RF（scratch RAM，64-bit） | 1.65919 | 1.82097 | 0.640975 | 6.58888e-6 mW | 3.217 pW |
 
-- **标签：simulated**（CACTI）。来源：CACTI 配置与输出在 `cacti/`。
+- **标签：simulated**（CACTI）。来源：CACTI 配置与输出在 `cacti/`（文件对照见 `cacti/STUDY3_FILES.md`）。
 - CACTI 没有 register-file 模型；256 B RF 用 256 B scratch RAM（64-bit 字、1 个
   读写端口）建模。
 - 引文单价（**characterized**，与 Study 1 相同）：E_AC = 0.9 pJ/突触操作、
