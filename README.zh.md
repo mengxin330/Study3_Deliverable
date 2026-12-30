@@ -25,9 +25,10 @@ CACTI 7.0（[HewlettPackard/cacti](https://github.com/HewlettPackard/cacti)）�
 - **Sensitivity**：360 K、itrs-hp（CACTI）：SRAM 读 7.19637 / 写 7.39339 pJ、漏电
   11.0621 mW 每 8 KB bank；RF 读 1.39656 / 写 1.50818 pJ、漏电 0.383067 mW 每 256 B
   bank。数值在 `results/unit_energies.json`，用于 sensitivity 表（§5.6）。
-- **Limitation**：300 K LSTP 下 SRAM 访问时间 1.08366 ns（RF 0.640975 ns），大于
-  2 GHz 的 0.5 ns 周期。`t_inf` 仍用 Study 1 的 F = 2 GHz；访问时间问题记为 limitation
-  （用 LSTP 单元需要多周期访问或降频）。
+- **Limitation（时钟频率）**：300 K LSTP 下 SRAM 访问时间 1.08366 ns（RF 0.640975 ns），
+  大于 2 GHz 的 0.5 ns 周期。若单周期访问，SRAM 的时钟上限约 **0.92 GHz**
+  （1/1.08366 ns；RF 约 1.56 GHz）。`t_inf` 仍用 Study 1 的 F = 2 GHz；用 LSTP 单元需要
+  多周期访问或降频。
 
 ## 2. 主配置与附录
 
@@ -109,12 +110,27 @@ RF 数（预 3e）：delay model 442（ws）/ 512（wsd）；LIF 63；MC 125。�
     （23,800）；目标核读 2-bit 残差表（204,800）和 4 槽残差窗口（102,400）。合计
     363,400 字/推理。
   - **b**（对照）：14-bit entry（源神经元 8 bit + 目标核 6 bit），4 条/字；spike 时
-    每目标核写 1 条进时间队列，发送步读出。queue 写+读 111,551.42 字/推理；queue 峰值
-    （每核，跨样本最大）最大核 10,970 条，合计 187,247 条；queue 存储 2,623,232 bit
-    （40,988 字）在 RF；方法 b 取代源窗口。合计 451,151.42 字/推理。
-- 包数：merged 记账下不变——hidden2 每推理 145,452.5 包（与 3d 相同：2,744.4 组 × 53）；
-  按 T = 100 截断（发送时刻 t0+1+D ≥ 100 不发）为 107,879.2。unmerged 为 248,581
-  （4,690.2 spike × 53）。通信能量保持 3d 的 merged 值。
+    每目标核写 1 条进时间队列，发送步读出。合计 451,151.42 字/推理；方法 b 取代源窗口。
+
+**Queue size（方法 b）** —— queue 放 RF：
+
+| queue 项 | 值 |
+|---|---|
+| entry 宽度 | 14 bit（源神经元 8 + 目标核 6），4 条/64-bit 字 |
+| 每核峰值待发（跨样本最大） | 10,970 条（最大核），2,743 字 |
+| 全部核峰值待发合计 | 187,247 条 |
+| queue 存储 | 2,623,232 bit（40,988 字），1,426 RF banks |
+| queue 写 / 读 | 64,285.24 / 47,266.18 字/推理（合计 111,551.42） |
+
+**Packet count（hidden2 层，每推理）**：
+
+| stage | 3a | 3b | 3c | 3d | 3e |
+|---|---|---|---|---|---|
+| packets | 248,581 | 248,581 | 248,581 | 145,452.5 | 145,452.5 |
+
+3e 不改变包数：与 3d 的 merged 包数相同（3d 之前的 unmerged 是 4,690.2 spike × 53 =
+248,581；hidden1 不受影响）。通信能量保持 3d 的 merged 值。
+
 - 新 total（主配置，wsd）：**8.344 / 12.827 µJ**（resident / SRAM R=4）；3e-a 比 3d
   高 0.039 µJ（窗口读 +23,800 字）；leak **0.000593 → 0.000523**（RF 512 → 156 banks）；
   3e-b：8.489 / 12.972 µJ（leak 0.000775）。
@@ -195,7 +211,8 @@ weights resident 和 weights in SRAM（reuse R = 4），每张表和每张图里
   = 148,568 bit。
 - 3e：延迟机制 54 个目标核（含自身）、发包 53 个；方法 b 的 queue entry = 14 bit、
   4 条/字、queue 容量按每核跨样本最大峰值；queue 放 RF；方法 b 取代源窗口。
-- `t_inf` 用 F = 2 GHz（Study 1 设定）；LSTP 访问时间 1.084 ns 是 limitation（见 §1）。
+- `t_inf` 用 F = 2 GHz（Study 1 设定）；LSTP 访问时间 1.084 ns 是时钟频率 limitation：
+  单周期访问下时钟上限约 0.92 GHz（SRAM）/ 1.56 GHz（RF）（见 §1）。
 - 所有能量都是每次推理（2,264 个测试样本的平均）。
 
 ## 7. 文件与复现

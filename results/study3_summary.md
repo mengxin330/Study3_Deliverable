@@ -3,6 +3,7 @@
 Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a).
 Baseline uses the Step 1 accounting (per-synapse delay table, full window copies, unmerged packets).
 Weight leakage is included in both weight cases (it is a separate column in the term table).
+Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at 2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.
 
 ## Main: 300 K, itrs-lstp (CACTI, simulated)
 
@@ -25,3 +26,19 @@ Weight leakage is included in both weight cases (it is a separate column in the 
 | LIF | sram_r4 | 51.555 | 49.819 | 3.37 % | 1.03 |
 | MC | resident | 66.741 | 60.572 | 9.24 % | 1.10 |
 | MC | sram_r4 | 71.998 | 65.829 | 8.57 % | 1.09 |
+
+## Queue size (3e, method b; queue in RF)
+
+| item | value |
+|---|---|
+| entry | 14 bit (source neuron 8 + target core 6), 4 entries per 64-bit word |
+| peak pending entries per core (max over samples) | 10970 entries, 2743 words |
+| peak pending entries, all cores | 187247 entries |
+| queue storage | 2623232 bit (40988 words), part of the 3e-b RF total (1,426 banks) |
+| queue writes / reads | 64,285.24 / 47,266.18 words per inference (total 111,551.42) |
+
+## Packet count (hidden2 layer, per inference)
+
+| stage | 3a | 3b | 3c | 3d | 3e |
+|---|---|---|---|---|---|
+| packets | 248,581.1 | 248,581.1 | 248,581.1 | 145,452.5 | 145,452.5 |

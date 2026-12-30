@@ -10,6 +10,8 @@ write, leakage).
 import json
 import pathlib
 
+import numpy as np
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 R = ROOT / "results"
@@ -22,6 +24,7 @@ S = dict(E_READ=7.19637, E_WRITE=7.39339, RF_READ=1.39656, RF_WRITE=1.50818,
          P_LEAK=1.688e-7, RF_LEAK=3.83067e-4)
 
 WEIGHTS = {"delay_model_B2bit": 5554816, "LIF": 6015616, "MC": 6421120}
+NS = 2264
 
 
 def scale(rec, stage, variant, p, model, t_inf):
@@ -90,6 +93,7 @@ def main():
              "Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a).",
              "Baseline uses the Step 1 accounting (per-synapse delay table, full window copies, unmerged packets).",
              "Weight leakage is included in both weight cases (it is a separate column in the term table).",
+             "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at 2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
              "",
              "## Main: 300 K, itrs-lstp (CACTI, simulated)", "",
              "| model | weights | baseline uJ | final uJ | reduction % | reduction x |",
@@ -105,7 +109,26 @@ def main():
         lines.append(f"| {names[r['model']]} | {r['weights']} | "
                      f"{r['baseline_360K_uJ']:.3f} | {r['final_360K_uJ']:.3f} | "
                      f"{r['reduction_360K_pct']:.2f} % | {r['reduction_360K_x']:.2f} |")
-    lines.append("")
+    q = json.loads((R / "study3_3e_queue.json").read_text(encoding="utf-8"))
+    peak = np.load(R / "study3_3e_queue_peak.npy")
+    qsum = float(peak.sum())
+    qwords = int(np.ceil(peak * 14 / 64).sum())
+    cj = json.loads((R / "study3_comm_all_layers.json").read_text(
+        encoding="utf-8"))["delay_model_B2bit"]
+    unmerged = cj["unmerged"]["spikes_h2"] / NS * 53
+    merged = cj["merged"]["groups_h2"] / NS * 53
+    lines += ["", "## Queue size (3e, method b; queue in RF)", "",
+              "| item | value |", "|---|---|",
+              "| entry | 14 bit (source neuron 8 + target core 6), 4 entries per 64-bit word |",
+              f"| peak pending entries per core (max over samples) | {int(peak.max())} entries, {int(np.ceil(peak.max() / 4))} words |",
+              f"| peak pending entries, all cores | {int(qsum)} entries |",
+              f"| queue storage | {qwords * 64} bit ({qwords} words), part of the 3e-b RF total (1,426 banks) |",
+              f"| queue writes / reads | {q['words_written_per_inference']:,.2f} / {q['words_read_per_inference']:,.2f} words per inference (total {q['words_write_plus_read_per_inference']:,.2f}) |",
+              "", "## Packet count (hidden2 layer, per inference)", "",
+              "| stage | 3a | 3b | 3c | 3d | 3e |",
+              "|---|---|---|---|---|---|",
+              f"| packets | {unmerged:,.1f} | {unmerged:,.1f} | {unmerged:,.1f} | {merged:,.1f} | {merged:,.1f} |",
+              ""]
     (R / "study3_summary.md").write_text("\n".join(lines), encoding="utf-8")
     (R / "study3_sensitivity_360K.json").write_text(
         json.dumps(rows, indent=2), encoding="utf-8")

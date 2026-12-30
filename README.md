@@ -29,10 +29,11 @@ block size 8 bytes (64-bit word), associativity 1.
   7.39339 pJ, leakage 11.0621 mW per 8 KB bank; RF read 1.39656 / write
   1.50818 pJ, leakage 0.383067 mW per 256 B bank. These values are in
   `results/unit_energies.json` and are used for the sensitivity table (§5.6).
-- **Limitation**: at 300 K LSTP the SRAM access time is 1.08366 ns (RF
-  0.640975 ns), longer than the 0.5 ns period at 2 GHz. `t_inf` keeps the
-  Study 1 setting F = 2 GHz; the access-time issue is noted as a limitation
-  (a multi-cycle access or a lower clock would be needed with LSTP cells).
+- **Limitation (clock frequency)**: at 300 K LSTP the SRAM access time is
+  1.08366 ns (RF 0.640975 ns), longer than the 0.5 ns period at 2 GHz. A
+  single-cycle access would cap the clock at **~0.92 GHz** (1/1.08366 ns) for
+  the SRAM (~1.56 GHz for the RF). `t_inf` keeps the Study 1 setting F = 2 GHz;
+  with LSTP cells a multi-cycle access or a lower clock would be needed.
 
 ## 2. Main configuration and appendix
 
@@ -132,15 +133,29 @@ needs a small 4-slot window at the target core.
     window (102,400). Total 363,400 words/inference.
   - **b** (comparison): a 14-bit entry (source neuron 8 bit + target core
     6 bit), 4 entries/word; when a neuron spikes, one entry per target core
-    into a time queue, read at the send step. Queue write+read 111,551.42
-    words/inference; queue peak (per core, max over samples) 10,970 entries on
-    the largest core, 187,247 entries total; queue storage 2,623,232 bit
-    (40,988 words) in RF; method b replaces the source window. Total 451,151.42
-    words/inference.
-- Packet count: unchanged in the merged accounting — 145,452.5 per inference
-  for hidden2 (same as 3d: 2,744.4 groups × 53); with the T = 100 horizon cut
-  (send time t0+1+D ≥ 100 not sent) 107,879.2. The unmerged count is 248,581
-  (4,690.2 spikes × 53). Communication energy stays 3d's merged value.
+    into a time queue, read at the send step. Total 451,151.42 words/inference;
+    method b replaces the source window.
+
+**Queue size (method b)** — queue placed in RF:
+
+| queue item | value |
+|---|---|
+| entry width | 14 bit (source neuron 8 + target core 6), 4 entries per 64-bit word |
+| peak pending entries per core (max over samples) | 10,970 (largest core), 2,743 words |
+| peak pending entries, all cores | 187,247 |
+| queue storage | 2,623,232 bit (40,988 words), 1,426 RF banks |
+| queue writes / reads | 64,285.24 / 47,266.18 words per inference (total 111,551.42) |
+
+**Packet count (hidden2 layer, per inference)**:
+
+| stage | 3a | 3b | 3c | 3d | 3e |
+|---|---|---|---|---|---|
+| packets | 248,581 | 248,581 | 248,581 | 145,452.5 | 145,452.5 |
+
+3e does not change the packet count: it equals 3d's merged count (the unmerged
+count before 3d is 4,690.2 spikes × 53 = 248,581; hidden1 is not affected).
+Communication energy stays 3d's merged value.
+
 - New total (main, wsd): **8.344 / 12.827 µJ** (resident / SRAM R=4); 3e-a is
   0.039 µJ above 3d (window read +23,800 words); leak **0.000593 → 0.000523**
   (RF banks 512 → 156); 3e-b: 8.489 / 12.972 µJ (leak 0.000775).
@@ -231,7 +246,8 @@ smaller; the 300 K LSTP main values show the mechanism savings.)
   max over samples of the peak pending entries; queue placed in RF; method b
   replaces the source window.
 - t_inf uses F = 2 GHz (Study 1 setting); the LSTP access time (1.084 ns) is a
-  limitation (see §1).
+  clock-frequency limitation: single-cycle access would cap the clock at
+  ~0.92 GHz (SRAM) / ~1.56 GHz (RF) (see §1).
 - All energies are per inference (mean over the 2,264 test samples).
 
 ## 7. Files and reproduction
