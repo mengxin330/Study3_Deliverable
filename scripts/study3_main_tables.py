@@ -21,8 +21,8 @@ def leak_other(c):
 
 
 def row(model, wc, V, V360):
-    return ("| %s | %s | %.3f | %.3f | %.3f | %.3f | %.3f | %.3f | %.3e | "
-            "%.3e | %.6f | %.6f | %.3f | **%.3f** | %.3f |" % (
+    return ("| %s | %s | %.3f | %.3f | %.3f | %.3f | %.3f | %.3f | %.6f | "
+            "%.6f | %.6f | %.6f | %.3f | **%.3f** | %.3f |" % (
                 model, wc, V["synaptic_uJ"], V["neuron_uJ"], V["state_uJ"],
                 V["delay_read_uJ"], V["window_read_uJ"], V["weight_read_uJ"],
                 leak_other(V), leak_other(V360), V["weight_leak_uJ"],
