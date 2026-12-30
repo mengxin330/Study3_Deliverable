@@ -15,13 +15,16 @@ The five steps are: Step 1 baseline (Section 3) → Step 2 unit energies
 ## 1. Unit energies
 
 CACTI 7.0 ([HewlettPackard/cacti](https://github.com/HewlettPackard/cacti)),
-45 nm, **300 K with low-standby-power cells (itrs-lstp)**. Scratch-RAM type (no
-tag array), 1 read-write port, block size 8 bytes (64-bit word), associativity 1.
+45 nm, low-standby-power cells (itrs-lstp), at **300 K and 360 K**. Scratch-RAM
+type (no tag array), 1 read-write port, block size 8 bytes (64-bit word),
+associativity 1.
 
-| structure | read pJ | write pJ | access ns | leakage per bank | per bit |
-|---|---|---|---|---|---|
-| 8 KB SRAM (64-bit word) | 8.40586 | 9.00727 | 1.08366 | 0.000192114 mW | 2.931 pW |
-| 256 B RF (scratch RAM, 64-bit word) | 1.65919 | 1.82097 | 0.640975 | 6.58888e-6 mW | 3.217 pW |
+| structure | T | read pJ | write pJ | access ns | leakage per bank | per bit |
+|---|---|---|---|---|---|---|
+| 8 KB SRAM (64-bit word) | 300 K | 8.40586 | 9.00727 | 1.08366 | 0.000192114 mW | 2.931 pW |
+| 8 KB SRAM (64-bit word) | 360 K | 8.40586 | 9.00727 | 1.08366 | 0.00247275 mW | 37.73 pW |
+| 256 B RF (scratch RAM, 64-bit word) | 300 K | 1.65919 | 1.82097 | 0.640975 | 6.58888e-6 mW | 3.217 pW |
+| 256 B RF (scratch RAM, 64-bit word) | 360 K | 1.65919 | 1.82097 | 0.640975 | 8.48073e-5 mW | 41.4 pW |
 
 - **Label: simulated** (CACTI). The configs and outputs are in `cacti/` (file
   map: `cacti/STUDY3_FILES.md`).

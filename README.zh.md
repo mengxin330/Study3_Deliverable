@@ -13,13 +13,15 @@ trace。所有数字都是**每次推理**，在 2,264 个 SHD 测试样本上�
 ## 1. 单位能量
 
 CACTI 7.0（[HewlettPackard/cacti](https://github.com/HewlettPackard/cacti)），45 nm，
-**300 K + 低待机单元（itrs-lstp）**。scratch RAM 类型（无 tag array）、1 个读写端口、
-block size 8 字节（64-bit 字）、associativity 1。
+低待机单元（itrs-lstp），**300 K 和 360 K**。scratch RAM 类型（无 tag array）、1 个
+读写端口、block size 8 字节（64-bit 字）、associativity 1。
 
-| 结构 | 读 pJ | 写 pJ | 访问 ns | 每 bank 漏电 | 每 bit |
-|---|---|---|---|---|---|
-| 8 KB SRAM（64-bit 字） | 8.40586 | 9.00727 | 1.08366 | 0.000192114 mW | 2.931 pW |
-| 256 B RF（scratch RAM，64-bit 字） | 1.65919 | 1.82097 | 0.640975 | 6.58888e-6 mW | 3.217 pW |
+| 结构 | T | 读 pJ | 写 pJ | 访问 ns | 每 bank 漏电 | 每 bit |
+|---|---|---|---|---|---|---|
+| 8 KB SRAM（64-bit 字） | 300 K | 8.40586 | 9.00727 | 1.08366 | 0.000192114 mW | 2.931 pW |
+| 8 KB SRAM（64-bit 字） | 360 K | 8.40586 | 9.00727 | 1.08366 | 0.00247275 mW | 37.73 pW |
+| 256 B RF（scratch RAM，64-bit 字） | 300 K | 1.65919 | 1.82097 | 0.640975 | 6.58888e-6 mW | 3.217 pW |
+| 256 B RF（scratch RAM，64-bit 字） | 360 K | 1.65919 | 1.82097 | 0.640975 | 8.48073e-5 mW | 41.4 pW |
 
 - **标签：simulated**（CACTI）。配置与输出在 `cacti/`（文件对照见
   `cacti/STUDY3_FILES.md`）。
