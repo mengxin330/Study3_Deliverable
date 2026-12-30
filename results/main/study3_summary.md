@@ -1,31 +1,30 @@
 # Study 3 - summary (main configuration: target-core grouping, wsd)
 
-Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a).
-Baseline uses the Step 1 accounting (per-synapse delay table, full window copies, unmerged packets).
-Weight leakage is included in both weight cases (it is a separate column in the term table).
+Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a). 300 K and 360 K both use the itrs-lstp cells (CACTI, simulated); at 360 K only the leakage changes (read/write/access stay the same).
+Weight leakage is included in both weight cases (separate column in the term table).
 Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at 2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.
 
-## Main: 300 K, itrs-lstp (CACTI, simulated)
+## Main: 300 K, itrs-lstp
 
-| model | weights | baseline uJ | final uJ | reduction % | reduction x |
-|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.026 | 8.344 | 51.00 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.509 | 12.827 | 40.37 % | 1.68 |
-| LIF | resident | 8.888 | 6.304 | 29.07 % | 1.41 |
-| LIF | sram_r4 | 14.430 | 11.846 | 17.91 % | 1.22 |
-| MC | resident | 17.018 | 9.385 | 44.85 % | 1.81 |
-| MC | sram_r4 | 23.158 | 15.525 | 32.96 % | 1.49 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 51.00 % | 2.04 |
+| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 40.37 % | 1.68 |
+| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 29.07 % | 1.41 |
+| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 17.91 % | 1.22 |
+| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 44.85 % | 1.81 |
+| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 32.96 % | 1.49 |
 
-## Sensitivity: 360 K, itrs-hp (CACTI, simulated)
+## Sensitivity: 360 K, itrs-lstp
 
-| model | weights | baseline uJ | final uJ | reduction % | reduction x |
-|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 50.582 | 38.348 | 24.19 % | 1.32 |
-| delay (B 2-bit) | sram_r4 | 54.420 | 42.186 | 22.48 % | 1.29 |
-| LIF | resident | 46.810 | 45.074 | 3.71 % | 1.04 |
-| LIF | sram_r4 | 51.555 | 49.819 | 3.37 % | 1.03 |
-| MC | resident | 66.741 | 60.572 | 9.24 % | 1.10 |
-| MC | sram_r4 | 71.998 | 65.829 | 8.57 % | 1.09 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.033 | 13.497 | 10.828 | 10.748 | 8.311 | 8.350 | 50.98 % | 2.04 |
+| delay (B 2-bit) | sram_r4 | 21.516 | 17.980 | 15.311 | 15.231 | 12.794 | 12.833 | 40.36 % | 1.68 |
+| LIF | resident | 8.896 | 8.896 | 8.376 | 8.264 | 6.312 | 6.312 | 29.04 % | 1.41 |
+| LIF | sram_r4 | 14.438 | 14.438 | 13.918 | 13.806 | 11.854 | 11.854 | 17.90 % | 1.22 |
+| MC | resident | 17.029 | 17.029 | 13.105 | 12.227 | 9.396 | 9.396 | 44.83 % | 1.81 |
+| MC | sram_r4 | 23.169 | 23.169 | 19.246 | 18.367 | 15.536 | 15.536 | 32.95 % | 1.49 |
 
 ## Queue size (3e, method b; queue in RF)
 

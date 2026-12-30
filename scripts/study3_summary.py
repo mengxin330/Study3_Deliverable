@@ -1,11 +1,10 @@
-"""Study 3 Step 4 Item 4: summary tables (main 300 K LSTP + 360 K hp sensitivity).
+"""Study 3 Step 4: summary tables — every stage 3a–3e (main 300 K LSTP + 360 K lstp sensitivity).
 
-Writes results/study3_summary.md and results/study3_sensitivity_360K.json.
+Writes results/main/study3_summary.md and results/main/study3_sensitivity_360K.json.
 
-Main configuration: target-core grouping, wsd, both weight cases; the final
-total includes 3e (method a).  The 360 K hp values are derived exactly from
-the 300 K LSTP records by re-applying the 360 K unit prices (SRAM/RF read,
-write, leakage).
+Main configuration: target-core grouping, wsd, both weight cases; final includes
+3e (method a).  The 360 K sensitivity uses the same itrs-lstp cells at 360 K
+(only the leakage changes; read/write/access stay the same).
 """
 import json
 import pathlib
@@ -15,13 +14,14 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 R = ROOT / "results"
+MAIN = R / "main"
 
 # main: 300 K, itrs-lstp
 M = dict(E_READ=8.40586, E_WRITE=9.00727, RF_READ=1.65919, RF_WRITE=1.82097,
          P_LEAK=2.931e-12, RF_LEAK=6.58888e-9)
-# sensitivity: 360 K, itrs-hp
-S = dict(E_READ=7.19637, E_WRITE=7.39339, RF_READ=1.39656, RF_WRITE=1.50818,
-         P_LEAK=1.688e-7, RF_LEAK=3.83067e-4)
+# sensitivity: 360 K, itrs-lstp (same read/write/access, leakage x12.87)
+S = dict(E_READ=8.40586, E_WRITE=9.00727, RF_READ=1.65919, RF_WRITE=1.82097,
+         P_LEAK=3.773e-11, RF_LEAK=8.48073e-8)
 
 WEIGHTS = {"delay_model_B2bit": 5554816, "LIF": 6015616, "MC": 6421120}
 NS = 2264
@@ -51,7 +51,6 @@ def scale(rec, stage, variant, p, model, t_inf):
     else:
         sram_bits = c["sram_bits"]
         rf_count = c["rf_count"]
-    t_inf = t_inf
     c["leak_sram_uJ"] = (sram_bits - wb) * p["P_LEAK"] * t_inf
     c["weight_leak_uJ"] = wb * p["P_LEAK"] * t_inf
     c["leak_rf_uJ"] = rf_count * p["RF_LEAK"] * t_inf
@@ -63,61 +62,74 @@ def scale(rec, stage, variant, p, model, t_inf):
     return c
 
 
+def stage_totals(rec, model, p):
+    t_inf = rec["baseline"]["t_inf_us"]
+    return dict(
+        baseline=scale(rec["baseline"], "baseline", "-", p, model, t_inf)["total_uJ"],
+        a3=scale(rec["a3"], "3a", "-", p, model, t_inf)["total_uJ"],
+        b3=scale(rec["b3"]["wsd"], "3b", "wsd", p, model, t_inf)["total_uJ"],
+        c3=scale(rec["c3"]["wsd"], "3c", "wsd", p, model, t_inf)["total_uJ"],
+        d3=scale(rec["d3"]["wsd"], "3d", "wsd", p, model, t_inf)["total_uJ"],
+        e3=scale(rec["e3"]["wsd"], "3e", "wsd", p, model, t_inf)["total_uJ"],
+    )
+
+
 def main():
     stages = json.loads((R / "study3_stages.json").read_text(encoding="utf-8"))
     rows = []
     for model in ("delay_model_B2bit", "LIF", "MC"):
         for wcase in ("resident", "sram_r4"):
-            key = f"{model}|target_group|{wcase}"
-            rec = stages[key]
-            base = rec["baseline"]
-            fin = rec["e3"]["wsd"]
-            b360 = scale(base, "baseline", "-", S, model, base["t_inf_us"])
-            f360 = scale(fin, "3e", "wsd", S, model, base["t_inf_us"])
-            rows.append(dict(
-                model=model, weights=wcase,
-                baseline_uJ=base["total_uJ"],
-                final_uJ=fin["total_uJ"],
-                reduction_pct=(base["total_uJ"] - fin["total_uJ"])
-                / base["total_uJ"] * 100.0,
-                reduction_x=base["total_uJ"] / fin["total_uJ"],
-                baseline_360K_uJ=b360["total_uJ"],
-                final_360K_uJ=f360["total_uJ"],
-                reduction_360K_pct=(b360["total_uJ"] - f360["total_uJ"])
-                / b360["total_uJ"] * 100.0,
-                reduction_360K_x=b360["total_uJ"] / f360["total_uJ"],
-            ))
-    names = {"delay_model_B2bit": "delay (B 2-bit)", "LIF": "LIF",
-             "MC": "MC"}
-    lines = ["# Study 3 - summary (main configuration: target-core grouping, wsd)", "",
-             "Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a).",
-             "Baseline uses the Step 1 accounting (per-synapse delay table, full window copies, unmerged packets).",
-             "Weight leakage is included in both weight cases (it is a separate column in the term table).",
-             "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at 2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
-             "",
-             "## Main: 300 K, itrs-lstp (CACTI, simulated)", "",
-             "| model | weights | baseline uJ | final uJ | reduction % | reduction x |",
-             "|---|---|---|---|---|---|"]
-    for r in rows:
-        lines.append(f"| {names[r['model']]} | {r['weights']} | "
-                     f"{r['baseline_uJ']:.3f} | {r['final_uJ']:.3f} | "
-                     f"{r['reduction_pct']:.2f} % | {r['reduction_x']:.2f} |")
-    lines += ["", "## Sensitivity: 360 K, itrs-hp (CACTI, simulated)", "",
-              "| model | weights | baseline uJ | final uJ | reduction % | reduction x |",
-              "|---|---|---|---|---|---|"]
-    for r in rows:
-        lines.append(f"| {names[r['model']]} | {r['weights']} | "
-                     f"{r['baseline_360K_uJ']:.3f} | {r['final_360K_uJ']:.3f} | "
-                     f"{r['reduction_360K_pct']:.2f} % | {r['reduction_360K_x']:.2f} |")
-    q = json.loads((R / "main" / "study3_3e_queue.json").read_text(encoding="utf-8"))
-    peak = np.load(R / "main" / "study3_3e_queue_peak.npy")
+            rec = stages[f"{model}|target_group|{wcase}"]
+            cur = stage_totals(rec, model, M)
+            sens = stage_totals(rec, model, S)
+            rows.append(dict(model=model, weights=wcase,
+                             stages={k: cur[k] for k in cur},
+                             stages_360K={k: sens[k] for k in sens},
+                             reduction_pct=(cur["baseline"] - cur["e3"])
+                             / cur["baseline"] * 100.0,
+                             reduction_x=cur["baseline"] / cur["e3"],
+                             reduction_360K_pct=(sens["baseline"] - sens["e3"])
+                             / sens["baseline"] * 100.0,
+                             reduction_360K_x=sens["baseline"] / sens["e3"]))
+    names = {"delay_model_B2bit": "delay (B 2-bit)", "LIF": "LIF", "MC": "MC"}
+    hdr = ("| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | "
+           "reduction % | reduction × |")
+    sep = "|---|---|---|---|---|---|---|---|---|---|"
+
+    def tbl(key):
+        out = [hdr, sep]
+        for r in rows:
+            st = r[key]
+            out.append(f"| {names[r['model']]} | {r['weights']} | "
+                       + " | ".join(f"{st[k]:.3f}" for k in
+                                    ("baseline", "a3", "b3", "c3", "d3", "e3"))
+                       + f" | {r['reduction_pct' if key == 'stages' else 'reduction_360K_pct']:.2f} %"
+                       + f" | {r['reduction_x' if key == 'stages' else 'reduction_360K_x']:.2f} |")
+        return out
+
+    lines = [
+        "# Study 3 - summary (main configuration: target-core grouping, wsd)", "",
+        "Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a). 300 K and "
+        "360 K both use the itrs-lstp cells (CACTI, simulated); at 360 K only the "
+        "leakage changes (read/write/access stay the same).",
+        "Weight leakage is included in both weight cases (separate column in the term table).",
+        "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at "
+        "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
+        "",
+        "## Main: 300 K, itrs-lstp", "",
+    ] + tbl("stages") + [
+        "", "## Sensitivity: 360 K, itrs-lstp", "",
+    ] + tbl("stages_360K") + [""]
+
+    q = json.loads((MAIN / "study3_3e_queue.json").read_text(encoding="utf-8"))
+    peak = np.load(MAIN / "study3_3e_queue_peak.npy")
     qsum = float(peak.sum())
     qwords = int(np.ceil(peak * 14 / 64).sum())
     cj = json.loads((R / "study3_comm_all_layers.json").read_text(
         encoding="utf-8"))["delay_model_B2bit"]
     unmerged = cj["unmerged"]["spikes_h2"] / NS * 53
     merged = cj["merged"]["groups_h2"] / NS * 53
-    lines += ["", "## Queue size (3e, method b; queue in RF)", "",
+    lines += ["## Queue size (3e, method b; queue in RF)", "",
               "| item | value |", "|---|---|",
               "| entry | 14 bit (source neuron 8 + target core 6), 4 entries per 64-bit word |",
               f"| peak pending entries per core (max over samples) | {int(peak.max())} entries, {int(np.ceil(peak.max() / 4))} words |",
@@ -129,10 +141,9 @@ def main():
               "|---|---|---|---|---|---|",
               f"| packets | {unmerged:,.1f} | {unmerged:,.1f} | {unmerged:,.1f} | {merged:,.1f} | {merged:,.1f} |",
               ""]
-    out_dir = R / "main"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "study3_summary.md").write_text("\n".join(lines), encoding="utf-8")
-    (out_dir / "study3_sensitivity_360K.json").write_text(
+    MAIN.mkdir(parents=True, exist_ok=True)
+    (MAIN / "study3_summary.md").write_text("\n".join(lines), encoding="utf-8")
+    (MAIN / "study3_sensitivity_360K.json").write_text(
         json.dumps(rows, indent=2), encoding="utf-8")
     print("\n".join(lines))
 

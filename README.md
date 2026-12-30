@@ -36,11 +36,11 @@ tag array), 1 read-write port, block size 8 bytes (64-bit word), associativity 1
   - E_MAC = 4.6 pJ per neuron MAC — Horowitz 2014, Fig. 1.1.9 (FP Add 0.9 +
     FP Mult 3.7)
   - E_HOP = 3.5 pJ per hop — Davies et al. 2018 (Loihi), Table 2
-- **Sensitivity**: 360 K, itrs-hp cells (CACTI): SRAM read 7.19637 / write
-  7.39339 pJ, access 0.2936 ns, leakage 11.0621 mW per 8 KB bank; RF read
-  1.39656 / write 1.50818 pJ, access 0.1668 ns, leakage 0.383067 mW per 256 B
-  bank. The values are in `results/main/unit_energies.json`; the sensitivity totals
-  are in Section 5.
+- **Sensitivity**: 360 K, the **same itrs-lstp cells** (CACTI): read/write/access
+  unchanged (SRAM 8.40586 / 9.00727 pJ, 1.08366 ns; RF 1.65919 / 1.82097 pJ,
+  0.640975 ns); leakage 0.00247275 mW per 8 KB bank and 8.48073e-5 mW per 256 B
+  bank (37.73 pW/bit SRAM, 41.4 pW/bit RF; 12.87× the 300 K values). Values in
+  `results/main/unit_energies.json`; totals in Section 5.
 - **Limitation (clock frequency)**: at 300 K LSTP the SRAM access time is
   1.08366 ns (RF 0.640975 ns), longer than the 0.5 ns period at 2 GHz. A
   single-cycle access would cap the clock at ~0.92 GHz (SRAM) / ~1.56 GHz (RF).
@@ -306,27 +306,28 @@ inference):
 ## 5. Step 4 — report
 
 **5.1 Summary table** — main configuration (target-core grouping, wsd, method
-a), final = baseline → 3a → 3b → 3c → 3d → 3e:
+a), µJ per inference, every stage:
 
-| model | weights | baseline µJ | final µJ | reduction % | reduction × |
-|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 17.026 | 8.344 | 51.00 % | 2.04 |
-| delay (B 2-bit) | sram_r4 | 21.509 | 12.827 | 40.37 % | 1.68 |
-| LIF | resident | 8.888 | 6.304 | 29.07 % | 1.41 |
-| LIF | sram_r4 | 14.430 | 11.846 | 17.91 % | 1.22 |
-| MC | resident | 17.018 | 9.385 | 44.85 % | 1.81 |
-| MC | sram_r4 | 23.158 | 15.525 | 32.96 % | 1.49 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 51.00 % | 2.04 |
+| delay (B 2-bit) | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 40.37 % | 1.68 |
+| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 29.07 % | 1.41 |
+| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 17.91 % | 1.22 |
+| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 44.85 % | 1.81 |
+| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 32.96 % | 1.49 |
 
-**5.2 Sensitivity: 360 K, itrs-hp** — same main configuration:
+**5.2 Sensitivity: 360 K, itrs-lstp** — same main configuration, same cells,
+only the leakage changes:
 
-| model | weights | baseline µJ | final µJ | reduction % | reduction × |
-|---|---|---|---|---|---|
-| delay (B 2-bit) | resident | 50.582 | 38.348 | 24.19 % | 1.32 |
-| delay (B 2-bit) | sram_r4 | 54.420 | 42.186 | 22.48 % | 1.29 |
-| LIF | resident | 46.810 | 45.074 | 3.71 % | 1.04 |
-| LIF | sram_r4 | 51.555 | 49.819 | 3.37 % | 1.03 |
-| MC | resident | 66.741 | 60.572 | 9.24 % | 1.10 |
-| MC | sram_r4 | 71.998 | 65.829 | 8.57 % | 1.09 |
+| model | weights | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|
+| delay (B 2-bit) | resident | 17.033 | 13.497 | 10.828 | 10.748 | 8.311 | 8.350 | 50.98 % | 2.04 |
+| delay (B 2-bit) | sram_r4 | 21.516 | 17.980 | 15.311 | 15.231 | 12.794 | 12.833 | 40.36 % | 1.68 |
+| LIF | resident | 8.896 | 8.896 | 8.376 | 8.264 | 6.312 | 6.312 | 29.04 % | 1.41 |
+| LIF | sram_r4 | 14.438 | 14.438 | 13.918 | 13.806 | 11.854 | 11.854 | 17.90 % | 1.22 |
+| MC | resident | 17.029 | 17.029 | 13.105 | 12.227 | 9.396 | 9.396 | 44.83 % | 1.81 |
+| MC | sram_r4 | 23.169 | 23.169 | 19.246 | 18.367 | 15.536 | 15.536 | 32.95 % | 1.49 |
 
 **5.3 Waterfall figures** — `figs/main/` / `figs/appendix/`, 12 figures: 6 main (delay target-core
 wsd; LIF/MC target-core ws) + 6 appendix. Each figure shows baseline → after
@@ -346,7 +347,7 @@ R = 4, in every table and figure; weights are stored in both cases (weight
 leakage is a separate line); the two cases differ only in the weight read.
 
 **5.6 Labels** — every energy number is **projected**; unit prices are
-**simulated** (CACTI, 300 K LSTP main; 360 K hp sensitivity) or **characterized**
+**simulated** (CACTI, 300 K LSTP main; 360 K LSTP sensitivity) or **characterized**
 (E_AC / E_MAC / E_HOP); SOP, spike, event, hop counts and model sizes are
 **measured**; t_inf is **projected**.
 
@@ -366,7 +367,8 @@ leakage is a separate line); the two cases differ only in the weight read.
 - Leakage: one SRAM per-bit leakage value (2.931 pW/bit at 300 K LSTP) is
   applied linearly to every stored bit — a projected extrapolation, and the
   weight part is reported separately. RF leakage is counted per whole 256 B
-  bank. The 360 K hp sensitivity uses 1.688e-7 W/bit.
+  bank. The 360 K LSTP sensitivity uses 3.773e-11 W/bit (same cells, only the
+  leakage scales).
 - State words are rounded per core; RF banks are rounded per core.
 - Event-triggered updates: weights are tested for being non-zero; all weights
   of the three models are non-zero. The closed-form decay arithmetic is not
@@ -388,7 +390,7 @@ leakage is a separate line); the two cases differ only in the weight read.
 
 | file | content |
 |---|---|
-| `results/main/unit_energies.json` + `cacti/` | Step 2 unit prices: main 300 K itrs-lstp, sensitivity 360 K hp (and 300 K hp), configs and outputs |
+| `results/main/unit_energies.json` + `cacti/` | Step 2 unit prices: main 300 K itrs-lstp, sensitivity 360 K itrs-lstp (hp files kept as reference), configs and outputs |
 | `results/study3_baseline.json` | Step 1 baseline, all configurations, weight leak separate |
 | `results/study3_spike_counts_*.npz`, `study3_any_spikes_b2_mix90.npz` | per-neuron spike counts (and delays) |
 | `results/study3_events.json`, `study3_events_perstep.npz`, `study3_state_words_perstep.npz` | 3c event counts and per-step state words |

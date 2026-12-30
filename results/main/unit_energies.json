@@ -10,7 +10,6 @@
   "main": {
     "temperature_K": 300,
     "cell_type": "itrs-lstp",
-    "why": "advisor email 6, Item 2: 360 K + high-performance cells gives 168.8 nW/bit (14x the Study 1 value) and the weight leakage (~28 uJ) controls the total; use 300 K + low-standby-power cells (LSTP) as the main value.",
     "sram_8KB_64bit": {
       "read_pJ_per_access": 8.40586,
       "write_pJ_per_access": 9.00727,
@@ -27,9 +26,28 @@
       "note": "modelled as CACTI scratch RAM 256 B (64-bit word); ~register-file proxy"
     }
   },
-  "sensitivity_360K_hp": {
+  "sensitivity_360K_lstp": {
+    "temperature_K": 360,
+    "cell_type": "itrs-lstp",
+    "sram_8KB_64bit": {
+      "read_pJ_per_access": 8.40586,
+      "write_pJ_per_access": 9.00727,
+      "access_time_ns": 1.08366,
+      "leakage_mW_per_bank": 0.00247275,
+      "leakage_W_per_bit": 3.773e-11
+    },
+    "register_file_256B": {
+      "read_pJ_per_access": 1.65919,
+      "write_pJ_per_access": 1.82097,
+      "access_time_ns": 0.640975,
+      "leakage_mW_per_bank": 8.48073e-05,
+      "leakage_W_per_bit": 4.141e-11
+    }
+  },
+  "reference_360K_hp": {
     "temperature_K": 360,
     "cell_type": "itrs-hp",
+    "note": "high-performance cells, for reference only (not used in the report)",
     "sram_8KB_64bit": {
       "read_pJ_per_access": 7.19637,
       "write_pJ_per_access": 7.39339,
@@ -45,9 +63,10 @@
       "leakage_W_per_bit": 1.870e-07
     }
   },
-  "sensitivity_300K_hp": {
+  "reference_300K_hp": {
     "temperature_K": 300,
     "cell_type": "itrs-hp",
+    "note": "high-performance cells, for reference only (not used in the report)",
     "sram_8KB_64bit": {
       "read_pJ_per_access": 7.19637,
       "write_pJ_per_access": 7.39339,

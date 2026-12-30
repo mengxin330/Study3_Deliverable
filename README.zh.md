@@ -31,9 +31,10 @@ block size 8 字节（64-bit 字）、associativity 1。
   - E_AC = 0.9 pJ/突触操作 —— Horowitz 2014, Fig. 1.1.9（45 nm、0.9 V、32-bit FP Add）
   - E_MAC = 4.6 pJ/神经元 MAC —— Horowitz 2014, Fig. 1.1.9（FP Add 0.9 + FP Mult 3.7）
   - E_HOP = 3.5 pJ/hop —— Davies et al. 2018（Loihi）, Table 2
-- **Sensitivity**：360 K、itrs-hp（CACTI）：SRAM 读 7.19637 / 写 7.39339 pJ、访问
-  0.2936 ns、漏电 11.0621 mW 每 8 KB bank；RF 读 1.39656 / 写 1.50818 pJ、访问
-  0.1668 ns、漏电 0.383067 mW 每 256 B bank。数值在 `results/main/unit_energies.json`；
+- **Sensitivity**：360 K、**同样的 itrs-lstp 单元**（CACTI）：读/写/访问时间不变
+  （SRAM 8.40586 / 9.00727 pJ、1.08366 ns；RF 1.65919 / 1.82097 pJ、0.640975 ns）；
+  漏电 0.00247275 mW 每 8 KB bank、8.48073e-5 mW 每 256 B bank（SRAM 37.73 pW/bit、
+  RF 41.4 pW/bit，是 300 K 值的 12.87 倍）。数值在 `results/main/unit_energies.json`；
   sensitivity 的总量在第 5 节。
 - **Limitation（时钟频率）**：300 K LSTP 下 SRAM 访问时间 1.08366 ns（RF 0.640975 ns），
   大于 2 GHz 的 0.5 ns 周期。若单周期访问，时钟上限约 **0.92 GHz**（SRAM）/
@@ -258,28 +259,27 @@ core-pair 延迟下，目标核 c 的所有目标共享同一个 D[源核, c]，
 
 ## 5. Step 4 — 报告
 
-**5.1 汇总表** —— 主配置（target-core grouping、wsd、方法 a），final = baseline → 3a →
-3b → 3c → 3d → 3e：
+**5.1 汇总表** —— 主配置（target-core grouping、wsd、方法 a），µJ/推理，每个阶段：
 
-| 模型 | 权重 | baseline µJ | final µJ | reduction % | reduction × |
-|---|---|---|---|---|---|
-| delay（B 2-bit） | resident | 17.026 | 8.344 | 51.00 % | 2.04 |
-| delay（B 2-bit） | sram_r4 | 21.509 | 12.827 | 40.37 % | 1.68 |
-| LIF | resident | 8.888 | 6.304 | 29.07 % | 1.41 |
-| LIF | sram_r4 | 14.430 | 11.846 | 17.91 % | 1.22 |
-| MC | resident | 17.018 | 9.385 | 44.85 % | 1.81 |
-| MC | sram_r4 | 23.158 | 15.525 | 32.96 % | 1.49 |
+| 模型 | 权重 | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|
+| delay（B 2-bit） | resident | 17.026 | 13.490 | 10.821 | 10.741 | 8.304 | 8.344 | 51.00 % | 2.04 |
+| delay（B 2-bit） | sram_r4 | 21.509 | 17.973 | 15.304 | 15.224 | 12.787 | 12.827 | 40.37 % | 1.68 |
+| LIF | resident | 8.888 | 8.888 | 8.368 | 8.256 | 6.304 | 6.304 | 29.07 % | 1.41 |
+| LIF | sram_r4 | 14.430 | 14.430 | 13.910 | 13.798 | 11.846 | 11.846 | 17.91 % | 1.22 |
+| MC | resident | 17.018 | 17.018 | 13.095 | 12.216 | 9.385 | 9.385 | 44.85 % | 1.81 |
+| MC | sram_r4 | 23.158 | 23.158 | 19.235 | 18.356 | 15.525 | 15.525 | 32.96 % | 1.49 |
 
-**5.2 Sensitivity：360 K、itrs-hp** —— 同一主配置：
+**5.2 Sensitivity：360 K、itrs-lstp** —— 同一主配置、同样单元，只有漏电变：
 
-| 模型 | 权重 | baseline µJ | final µJ | reduction % | reduction × |
-|---|---|---|---|---|---|
-| delay（B 2-bit） | resident | 50.582 | 38.348 | 24.19 % | 1.32 |
-| delay（B 2-bit） | sram_r4 | 54.420 | 42.186 | 22.48 % | 1.29 |
-| LIF | resident | 46.810 | 45.074 | 3.71 % | 1.04 |
-| LIF | sram_r4 | 51.555 | 49.819 | 3.37 % | 1.03 |
-| MC | resident | 66.741 | 60.572 | 9.24 % | 1.10 |
-| MC | sram_r4 | 71.998 | 65.829 | 8.57 % | 1.09 |
+| 模型 | 权重 | baseline | 3a | 3b | 3c | 3d | 3e | reduction % | reduction × |
+|---|---|---|---|---|---|---|---|---|---|
+| delay（B 2-bit） | resident | 17.033 | 13.497 | 10.828 | 10.748 | 8.311 | 8.350 | 50.98 % | 2.04 |
+| delay（B 2-bit） | sram_r4 | 21.516 | 17.980 | 15.311 | 15.231 | 12.794 | 12.833 | 40.36 % | 1.68 |
+| LIF | resident | 8.896 | 8.896 | 8.376 | 8.264 | 6.312 | 6.312 | 29.04 % | 1.41 |
+| LIF | sram_r4 | 14.438 | 14.438 | 13.918 | 13.806 | 11.854 | 11.854 | 17.90 % | 1.22 |
+| MC | resident | 17.029 | 17.029 | 13.105 | 12.227 | 9.396 | 9.396 | 44.83 % | 1.81 |
+| MC | sram_r4 | 23.169 | 23.169 | 19.246 | 18.367 | 15.536 | 15.536 | 32.95 % | 1.49 |
 
 **5.3 Waterfall 图** —— `figs/main/` / `figs/appendix/`，12 张：6 张主（delay target-core wsd；LIF/MC
 target-core ws）+ 6 张附录。每张图是 baseline → after 3a → after 3b → after 3c →
@@ -295,7 +295,7 @@ after 3d → after 3e（阶段总能量，带与上一阶段的差）。文件�
 每张图里都有；权重两种口径都存储（漏电单列）；两口径只差 weight read。
 
 **5.6 标签** —— 所有能量数字是 **projected**；单位单价是 **simulated**（CACTI 300 K
-LSTP 主值；360 K hp sensitivity）或 **characterized**（E_AC / E_MAC / E_HOP）；SOP、
+LSTP 主值；360 K LSTP sensitivity）或 **characterized**（E_AC / E_MAC / E_HOP）；SOP、
 spike、事件、hop 计数和模型规模是 **measured**；t_inf 是 **projected**。
 
 ## 6. 假设与说明
@@ -308,7 +308,7 @@ spike、事件、hop 计数和模型规模是 **measured**；t_inf 是 **project
 - 权重在 SRAM 里放在目标核的 SRAM；字只在 (源神经元, 目标核) 组内拼。
 - 权重 bit 数（来自非延迟参数计数）含 bias 和 BN 参数；权重读只按突触权重计。
 - 漏电：8 KB bank（300 K LSTP）的 2.931 pW/bit 线性乘到每个存储位——projected 外推，
-  权重部分单列。RF 漏电按整个 256 B bank 计。360 K hp sensitivity 用 1.688e-7 W/bit。
+  权重部分单列。RF 漏电按整个 256 B bank 计。360 K LSTP sensitivity 用 3.773e-11 W/bit。
 - state 字数、RF banks 按核取整。
 - Event-triggered：按权重是否非零判断；三个模型所有权重都非零；闭式衰减的算术不计。
 - delay 模型的神经元是 LIF（朴素 LIF，无自适应阈值），所以事件触发对它也精确。
@@ -324,7 +324,7 @@ spike、事件、hop 计数和模型规模是 **measured**；t_inf 是 **project
 
 | 文件 | 内容 |
 |---|---|
-| `results/main/unit_energies.json` + `cacti/` | Step 2 单价：300 K itrs-lstp 主值、360 K hp sensitivity（及 300 K hp）、配置与输出 |
+| `results/main/unit_energies.json` + `cacti/` | Step 2 单价：300 K itrs-lstp 主值、360 K itrs-lstp sensitivity（hp 文件保留作参考）、配置与输出 |
 | `results/study3_baseline.json` | Step 1 baseline，全部配置，weight leak 单列 |
 | `results/study3_spike_counts_*.npz`、`study3_any_spikes_b2_mix90.npz` | 逐神经元 spike 计数（与延迟） |
 | `results/study3_events.json`、`study3_events_perstep.npz`、`study3_state_words_perstep.npz` | 3c 事件计数与每步 state 字数 |
