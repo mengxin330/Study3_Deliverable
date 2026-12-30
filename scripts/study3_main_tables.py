@@ -52,7 +52,9 @@ def main():
         rec = d[f"delay_model_B2bit|target_group|{wc}"]
         out.append(row("delay_model_B2bit", wc, rec["e3"]["b_wsd"]))
     out.append("")
-    (R / "study3_main_tables.md").write_text("\n".join(out), encoding="utf-8")
+    out_dir = R / "main"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "study3_main_tables.md").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
 
 

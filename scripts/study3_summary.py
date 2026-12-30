@@ -109,8 +109,8 @@ def main():
         lines.append(f"| {names[r['model']]} | {r['weights']} | "
                      f"{r['baseline_360K_uJ']:.3f} | {r['final_360K_uJ']:.3f} | "
                      f"{r['reduction_360K_pct']:.2f} % | {r['reduction_360K_x']:.2f} |")
-    q = json.loads((R / "study3_3e_queue.json").read_text(encoding="utf-8"))
-    peak = np.load(R / "study3_3e_queue_peak.npy")
+    q = json.loads((R / "main" / "study3_3e_queue.json").read_text(encoding="utf-8"))
+    peak = np.load(R / "main" / "study3_3e_queue_peak.npy")
     qsum = float(peak.sum())
     qwords = int(np.ceil(peak * 14 / 64).sum())
     cj = json.loads((R / "study3_comm_all_layers.json").read_text(
@@ -129,8 +129,10 @@ def main():
               "|---|---|---|---|---|---|",
               f"| packets | {unmerged:,.1f} | {unmerged:,.1f} | {unmerged:,.1f} | {merged:,.1f} | {merged:,.1f} |",
               ""]
-    (R / "study3_summary.md").write_text("\n".join(lines), encoding="utf-8")
-    (R / "study3_sensitivity_360K.json").write_text(
+    out_dir = R / "main"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "study3_summary.md").write_text("\n".join(lines), encoding="utf-8")
+    (out_dir / "study3_sensitivity_360K.json").write_text(
         json.dumps(rows, indent=2), encoding="utf-8")
     print("\n".join(lines))
 

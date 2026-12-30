@@ -65,7 +65,9 @@ def main():
 
     fields = ["model", "grouping", "three_b", "weights", "stage"] + TERMS \
         + ["rf_count", "label"]
-    with open(R / "study3_energy_terms.csv", "w", newline="", encoding="utf-8") as f:
+    out_dir = R / "appendix"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "study3_energy_terms.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
@@ -96,10 +98,10 @@ def main():
                 f"{r[t]:.3f}" if t != "weight_leak_uJ" else f"{r[t]:.6f}"
                 for t in TERMS[:-1]) + f" | **{r['total_uJ']:.3f}** |")
         lines.append("")
-    (R / "study3_energy_terms.md").write_text("\n".join(lines), encoding="utf-8")
+    (out_dir / "study3_energy_terms.md").write_text("\n".join(lines), encoding="utf-8")
 
-    print("wrote", R / "study3_energy_terms.csv")
-    print("wrote", R / "study3_energy_terms.md")
+    print("wrote", out_dir / "study3_energy_terms.csv")
+    print("wrote", out_dir / "study3_energy_terms.md")
     print("rows:", len(rows))
 
 

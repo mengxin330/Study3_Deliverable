@@ -33,7 +33,7 @@ block size 8 字节（64-bit 字）、associativity 1。
   - E_HOP = 3.5 pJ/hop —— Davies et al. 2018（Loihi）, Table 2
 - **Sensitivity**：360 K、itrs-hp（CACTI）：SRAM 读 7.19637 / 写 7.39339 pJ、访问
   0.2936 ns、漏电 11.0621 mW 每 8 KB bank；RF 读 1.39656 / 写 1.50818 pJ、访问
-  0.1668 ns、漏电 0.383067 mW 每 256 B bank。数值在 `results/unit_energies.json`；
+  0.1668 ns、漏电 0.383067 mW 每 256 B bank。数值在 `results/main/unit_energies.json`；
   sensitivity 的总量在第 5 节。
 - **Limitation（时钟频率）**：300 K LSTP 下 SRAM 访问时间 1.08366 ns（RF 0.640975 ns），
   大于 2 GHz 的 0.5 ns 周期。若单周期访问，时钟上限约 **0.92 GHz**（SRAM）/
@@ -281,15 +281,15 @@ core-pair 延迟下，目标核 c 的所有目标共享同一个 D[源核, c]，
 | MC | resident | 66.741 | 60.572 | 9.24 % | 1.10 |
 | MC | sram_r4 | 71.998 | 65.829 | 8.57 % | 1.09 |
 
-**5.3 Waterfall 图** —— `figs/`，12 张：6 张主（delay target-core wsd；LIF/MC
+**5.3 Waterfall 图** —— `figs/main/` / `figs/appendix/`，12 张：6 张主（delay target-core wsd；LIF/MC
 target-core ws）+ 6 张附录。每张图是 baseline → after 3a → after 3b → after 3c →
 after 3d → after 3e（阶段总能量，带与上一阶段的差）。文件名：
 `<model>__<grouping>__3b-<ws|wsd>__weights-<resident|sram_r4>.png`。
 
-**5.4 能量项表** —— `results/study3_energy_terms.csv`（长表，128 行：模型、分组、
+**5.4 能量项表** —— `results/appendix/study3_energy_terms.csv`（长表，128 行：模型、分组、
 3b 范围、权重口径、阶段、每个能量项、weight leak 单列、total、rf_count、label）和
-`results/study3_energy_terms.md`（可读表）。主配置的各阶段表也在
-`results/study3_main_tables.md`；全部配置的全口径表在附录 A。
+`results/appendix/study3_energy_terms.md`（可读表）。主配置的各阶段表也在
+`results/main/study3_main_tables.md`；全部配置的全口径表在附录 A。
 
 **5.5 两种权重口径** —— weights resident 和 weights in SRAM（reuse R = 4），每张表和
 每张图里都有；权重两种口径都存储（漏电单列）；两口径只差 weight read。
@@ -324,20 +324,20 @@ spike、事件、hop 计数和模型规模是 **measured**；t_inf 是 **project
 
 | 文件 | 内容 |
 |---|---|
-| `results/unit_energies.json` + `cacti/` | Step 2 单价：300 K itrs-lstp 主值、360 K hp sensitivity（及 300 K hp）、配置与输出 |
+| `results/main/unit_energies.json` + `cacti/` | Step 2 单价：300 K itrs-lstp 主值、360 K hp sensitivity（及 300 K hp）、配置与输出 |
 | `results/study3_baseline.json` | Step 1 baseline，全部配置，weight leak 单列 |
 | `results/study3_spike_counts_*.npz`、`study3_any_spikes_b2_mix90.npz` | 逐神经元 spike 计数（与延迟） |
 | `results/study3_events.json`、`study3_events_perstep.npz`、`study3_state_words_perstep.npz` | 3c 事件计数与每步 state 字数 |
 | `results/study3_comm_all_layers.json` | 3d unmerged / merged comm（全层） |
-| `results/study3_3e_D_mix90.npy`、`study3_3e_queue_peak.npy` | B2 的 D 表（64×64）、3e queue 每核峰值 |
-| `results/study3_3e_reads.json` / `.npz` | 3e 逐核逐时间步读（方法 a / b） |
-| `results/study3_3e_queue.json` | 3e 方法 b queue：逐时间步写/读 |
+| `results/main/study3_3e_D_mix90.npy`、`study3_3e_queue_peak.npy` | B2 的 D 表（64×64）、3e queue 每核峰值 |
+| `results/main/study3_3e_reads.json` / `.npz` | 3e 逐核逐时间步读（方法 a / b） |
+| `results/main/study3_3e_queue.json` | 3e 方法 b queue：逐时间步写/读 |
 | `results/study3_stages.json` | baseline → 3a → 3b → 3c → 3d → 3e（a）/ 3e-b，全部配置，带 `_notes` |
-| `results/study3_energy_terms.csv` / `.md` | 长表形式的能量项表 |
-| `results/study3_stage_tables.md` | 全部配置的各阶段全口径表（附录 A） |
-| `results/study3_main_tables.md` | 主配置的各阶段表 |
-| `results/study3_summary.md` / `study3_sensitivity_360K.json` | 汇总表与 sensitivity 表 |
-| `figs/*.png` | 12 张 waterfall 图 |
+| `results/appendix/study3_energy_terms.csv` / `.md` | 长表形式的能量项表 |
+| `results/appendix/study3_stage_tables.md` | 全部配置的各阶段全口径表（附录 A） |
+| `results/main/study3_main_tables.md` | 主配置的各阶段表 |
+| `results/main/study3_summary.md` / `results/main/study3_sensitivity_360K.json` | 汇总表与 sensitivity 表 |
+| `figs/main/*.png`, `figs/appendix/*.png` | 12 张 waterfall 图 |
 
 复现（DelRec 的 Python 环境，`D:\DelRec`）：
 

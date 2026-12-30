@@ -43,7 +43,7 @@ def main():
     assign = np.load(V2 / "placements" /
                      "placement_k3_mix90pct_cap16_retrained.npz")["assign"]
     used = np.unique(assign)
-    D = np.load(R / "study3_3e_D_mix90.npy")          # [target, source]
+    D = np.load(R / "main" / "study3_3e_D_mix90.npy")          # [target, source]
 
     tot_w = 0.0
     tot_r = 0.0
@@ -111,12 +111,13 @@ def main():
             "queue_size": "peak pending entries per (sample, source core) over the whole inference",
         },
     }
-    (R / "study3_3e_queue.json").write_text(
+    (R / "main" / "study3_3e_queue.json").write_text(
         json.dumps(out, indent=2), encoding="utf-8")
-    np.save(R / "study3_3e_queue_peak.npy", peak_by_core.astype(np.float64))
+    np.save(R / "main" / "study3_3e_queue_peak.npy",
+            peak_by_core.astype(np.float64))
     print({k: round(v, 2) if isinstance(v, float) else v
            for k, v in out.items() if not isinstance(v, list) and k != "_notes"})
-    print("wrote", R / "study3_3e_queue.json")
+    print("wrote", R / "main" / "study3_3e_queue.json")
 
 
 if __name__ == "__main__":

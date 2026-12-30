@@ -76,7 +76,9 @@ def main():
                 line = f"| {model} | {grouping} | {wcase} | {label} | {fmt(r)} |"
                 out.append(line)
         out.append("")
-    (R / "study3_stage_tables.md").write_text("\n".join(out), encoding="utf-8")
+    out_dir = R / "appendix"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "study3_stage_tables.md").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
 
 

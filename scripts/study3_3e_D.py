@@ -62,8 +62,10 @@ def main():
             print("found", name)
             break
     assert D is not None
-    np.save(R / "study3_3e_D_mix90.npy", D)
-    print("saved", R / "study3_3e_D_mix90.npy")
+    dst = R / "main" / "study3_3e_D_mix90.npy"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    np.save(dst, D)
+    print("saved", dst)
 
 
 if __name__ == "__main__":

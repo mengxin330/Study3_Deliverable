@@ -133,8 +133,9 @@ def main():
     swp = np.load(R / "study3_state_words_perstep.npz")
     cj_all = json.loads((R / "study3_comm_all_layers.json").read_text(
         encoding="utf-8"))
-    e3r = json.loads((R / "study3_3e_reads.json").read_text(encoding="utf-8"))
-    pcmax = np.load(R / "study3_3e_queue_peak.npy")
+    e3r = json.loads((R / "main" / "study3_3e_reads.json").read_text(
+        encoding="utf-8"))
+    pcmax = np.load(R / "main" / "study3_3e_queue_peak.npy")
 
     mix_assign = np.load(
         V2 / "placements" / "placement_k3_mix90pct_cap16_retrained.npz")["assign"]

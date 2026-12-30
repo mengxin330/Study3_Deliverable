@@ -48,7 +48,7 @@ def main():
     H2 = np.zeros((NS, T, N_H2), dtype=bool)
     H2[z["sample"].astype(int), z["time_step"].astype(int),
        z["neuron"].astype(int)] = True
-    D = np.load(R / "study3_3e_D_mix90.npy")          # [target, source]
+    D = np.load(R / "main" / "study3_3e_D_mix90.npy")          # [target, source]
 
     b_qwrite = np.zeros((T, NC), dtype=np.float64)
     b_qread = np.zeros((T, NC), dtype=np.float64)
@@ -119,11 +119,11 @@ def main():
             "method_a_data": "clock-driven; every time step identical, values per core from the real k_c",
         },
     }
-    np.savez_compressed(R / "study3_3e_reads.npz",
+    np.savez_compressed(R / "main" / "study3_3e_reads.npz",
                         core_ids=used, k=k,
                         a_D=a_D, a_win=a_win, a_resid=a_resid, a_reswin=a_reswin,
                         b_qwrite=b_qwrite, b_qread=b_qread)
-    (R / "study3_3e_reads.json").write_text(
+    (R / "main" / "study3_3e_reads.json").write_text(
         json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out, indent=1))
 

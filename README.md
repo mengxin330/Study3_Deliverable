@@ -39,7 +39,7 @@ tag array), 1 read-write port, block size 8 bytes (64-bit word), associativity 1
 - **Sensitivity**: 360 K, itrs-hp cells (CACTI): SRAM read 7.19637 / write
   7.39339 pJ, access 0.2936 ns, leakage 11.0621 mW per 8 KB bank; RF read
   1.39656 / write 1.50818 pJ, access 0.1668 ns, leakage 0.383067 mW per 256 B
-  bank. The values are in `results/unit_energies.json`; the sensitivity totals
+  bank. The values are in `results/main/unit_energies.json`; the sensitivity totals
   are in Section 5.
 - **Limitation (clock frequency)**: at 300 K LSTP the SRAM access time is
   1.08366 ns (RF 0.640975 ns), longer than the 0.5 ns period at 2 GHz. A
@@ -328,17 +328,17 @@ a), final = baseline → 3a → 3b → 3c → 3d → 3e:
 | MC | resident | 66.741 | 60.572 | 9.24 % | 1.10 |
 | MC | sram_r4 | 71.998 | 65.829 | 8.57 % | 1.09 |
 
-**5.3 Waterfall figures** — `figs/`, 12 figures: 6 main (delay target-core
+**5.3 Waterfall figures** — `figs/main/` / `figs/appendix/`, 12 figures: 6 main (delay target-core
 wsd; LIF/MC target-core ws) + 6 appendix. Each figure shows baseline → after
 3a → after 3b → after 3c → after 3d → after 3e (stage totals, with the delta to
 the previous stage). File names:
 `<model>__<grouping>__3b-<ws|wsd>__weights-<resident|sram_r4>.png`.
 
-**5.4 Energy-term table** — `results/study3_energy_terms.csv` (long table,
+**5.4 Energy-term table** — `results/appendix/study3_energy_terms.csv` (long table,
 128 rows: model, grouping, 3b scope, weight case, stage, each term, weight leak
-separately, total, rf_count, label) and `results/study3_energy_terms.md`
+separately, total, rf_count, label) and `results/appendix/study3_energy_terms.md`
 (readable tables). The main-configuration per-stage tables are also in
-`results/study3_main_tables.md`; the full tables for every configuration are in
+`results/main/study3_main_tables.md`; the full tables for every configuration are in
 Appendix A.
 
 **5.5 Two weight cases** — weights resident and weights in SRAM with reuse
@@ -388,20 +388,20 @@ leakage is a separate line); the two cases differ only in the weight read.
 
 | file | content |
 |---|---|
-| `results/unit_energies.json` + `cacti/` | Step 2 unit prices: main 300 K itrs-lstp, sensitivity 360 K hp (and 300 K hp), configs and outputs |
+| `results/main/unit_energies.json` + `cacti/` | Step 2 unit prices: main 300 K itrs-lstp, sensitivity 360 K hp (and 300 K hp), configs and outputs |
 | `results/study3_baseline.json` | Step 1 baseline, all configurations, weight leak separate |
 | `results/study3_spike_counts_*.npz`, `study3_any_spikes_b2_mix90.npz` | per-neuron spike counts (and delays) |
 | `results/study3_events.json`, `study3_events_perstep.npz`, `study3_state_words_perstep.npz` | 3c event counts and per-step state words |
 | `results/study3_comm_all_layers.json` | 3d unmerged / merged comm (all layers) |
-| `results/study3_3e_D_mix90.npy`, `study3_3e_queue_peak.npy` | B2 D table (64×64), 3e queue per-core peaks |
-| `results/study3_3e_reads.json` / `.npz` | 3e per-core per-time-step reads (methods a/b) |
-| `results/study3_3e_queue.json` | 3e method b queue: per-step writes/reads |
+| `results/main/study3_3e_D_mix90.npy`, `study3_3e_queue_peak.npy` | B2 D table (64×64), 3e queue per-core peaks |
+| `results/main/study3_3e_reads.json` / `.npz` | 3e per-core per-time-step reads (methods a/b) |
+| `results/main/study3_3e_queue.json` | 3e method b queue: per-step writes/reads |
 | `results/study3_stages.json` | baseline → 3a → 3b → 3c → 3d → 3e (a) / 3e-b, every configuration, with `_notes` |
-| `results/study3_energy_terms.csv` / `.md` | flat energy-term table |
-| `results/study3_stage_tables.md` | full per-stage tables for every configuration (Appendix A) |
-| `results/study3_main_tables.md` | main-configuration per-stage tables |
-| `results/study3_summary.md` / `study3_sensitivity_360K.json` | summary and sensitivity tables |
-| `figs/*.png` | 12 waterfall figures |
+| `results/appendix/study3_energy_terms.csv` / `.md` | flat energy-term table |
+| `results/appendix/study3_stage_tables.md` | full per-stage tables for every configuration (Appendix A) |
+| `results/main/study3_main_tables.md` | main-configuration per-stage tables |
+| `results/main/study3_summary.md` / `results/main/study3_sensitivity_360K.json` | summary and sensitivity tables |
+| `figs/main/*.png`, `figs/appendix/*.png` | 12 waterfall figures |
 
 Reproduce (using the Python environment of DelRec and `D:\DelRec`):
 

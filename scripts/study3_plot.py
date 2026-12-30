@@ -88,9 +88,14 @@ def main():
         for variant in variants:
             fname = (f"{model}__{grouping}__3b-{variant}__weights-{wcase}.png")
             title = (f"{model} | {grouping} | 3b {variant} | weights {wcase}")
-            plot_one(rec, variant, title, FIGS / fname)
+            is_main = (grouping == "target_group" and
+                       ((model == "delay_model_B2bit" and variant == "wsd") or
+                        (model != "delay_model_B2bit" and variant == "ws")))
+            sub = FIGS / ("main" if is_main else "appendix")
+            sub.mkdir(parents=True, exist_ok=True)
+            plot_one(rec, variant, title, sub / fname)
             n += 1
-            print("wrote", FIGS / fname)
+            print("wrote", sub / fname)
     print("total figures:", n)
 
 
