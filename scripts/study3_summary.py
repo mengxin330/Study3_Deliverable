@@ -129,7 +129,7 @@ def main():
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",
         "## Main: 300 K, itrs-lstp", "",
-    ] + tbl("stages", extra=True) + [
+    ] + tbl("stages") + [
         "", "## Sensitivity: 360 K, itrs-lstp", "",
     ] + tbl("stages_360K") + [""]
 
