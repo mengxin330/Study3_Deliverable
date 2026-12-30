@@ -303,7 +303,7 @@ after 3d → after 3e（阶段总能量，带与上一阶段的差）。文件�
 每张图里都有；权重两种口径都存储（漏电单列）；两口径只差 weight read。
 
 **5.6 标签** —— 所有能量数字是 **projected**；单位单价是 **simulated**（CACTI 300 K
-LSTP 主值；360 K LSTP sensitivity）或 **characterized**（E_AC / E_MAC / E_HOP）；SOP、
+LSTP；360 K LSTP sensitivity）或 **characterized**（E_AC / E_MAC / E_HOP）；SOP、
 spike、事件、hop 计数和模型规模是 **measured**；t_inf 是 **projected**。
 
 ## 6. 假设与说明
@@ -332,7 +332,7 @@ spike、事件、hop 计数和模型规模是 **measured**；t_inf 是 **project
 
 | 文件 | 内容 |
 |---|---|
-| `results/main/unit_energies.json` + `cacti/` | Step 2 单价：300 K itrs-lstp 主值、360 K itrs-lstp sensitivity（hp 文件保留作参考）、配置与输出 |
+| `results/main/unit_energies.json` + `cacti/` | Step 2 单价：300 K itrs-lstp、360 K itrs-lstp sensitivity（hp 文件保留作参考）、配置与输出 |
 | `results/study3_baseline.json` | Step 1 baseline，全部配置，weight leak 单列 |
 | `results/study3_spike_counts_*.npz`、`study3_any_spikes_b2_mix90.npz` | 逐神经元 spike 计数（与延迟） |
 | `results/study3_events.json`、`study3_events_perstep.npz`、`study3_state_words_perstep.npz` | 3c 事件计数与每步 state 字数 |

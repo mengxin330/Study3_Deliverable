@@ -354,7 +354,7 @@ R = 4, in every table and figure; weights are stored in both cases (weight
 leakage is a separate line); the two cases differ only in the weight read.
 
 **5.6 Labels** — every energy number is **projected**; unit prices are
-**simulated** (CACTI, 300 K LSTP main; 360 K LSTP sensitivity) or **characterized**
+**simulated** (CACTI, 300 K LSTP; 360 K LSTP sensitivity) or **characterized**
 (E_AC / E_MAC / E_HOP); SOP, spike, event, hop counts and model sizes are
 **measured**; t_inf is **projected**.
 
@@ -397,7 +397,7 @@ leakage is a separate line); the two cases differ only in the weight read.
 
 | file | content |
 |---|---|
-| `results/main/unit_energies.json` + `cacti/` | Step 2 unit prices: main 300 K itrs-lstp, sensitivity 360 K itrs-lstp (hp files kept as reference), configs and outputs |
+| `results/main/unit_energies.json` + `cacti/` | Step 2 unit prices: 300 K itrs-lstp, 360 K itrs-lstp sensitivity (hp files kept as reference), configs and outputs |
 | `results/study3_baseline.json` | Step 1 baseline, all configurations, weight leak separate |
 | `results/study3_spike_counts_*.npz`, `study3_any_spikes_b2_mix90.npz` | per-neuron spike counts (and delays) |
 | `results/study3_events.json`, `study3_events_perstep.npz`, `study3_state_words_perstep.npz` | 3c event counts and per-step state words |
