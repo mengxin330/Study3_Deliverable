@@ -310,7 +310,7 @@ inference):
 
 ## 5. Report
 
-**5.1 Summary table** — main configuration (target-core grouping, wsd), µJ per
+**5.1 Summary table (300 K, itrs-lstp)** — target-core grouping, wsd, µJ per
 inference, every stage (3e shown for both read methods, a and b):
 
 | model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
@@ -324,8 +324,8 @@ inference, every stage (3e shown for both read methods, a and b):
 
 (LIF/MC have no delay mechanism: 3e-a = 3e-b = 3d.)
 
-**5.2 Sensitivity: 360 K, itrs-lstp** — same main configuration, same cells,
-only the leakage changes:
+**5.2 Sensitivity (360 K, itrs-lstp)** — same configuration, same cells, only
+the leakage changes:
 
 | model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
 |---|---|---|---|---|---|---|---|---|---|---|

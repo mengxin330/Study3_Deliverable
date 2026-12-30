@@ -119,7 +119,7 @@ def main():
         return out
 
     lines = [
-        "# Study 3 - summary (main configuration: target-core grouping, wsd)", "",
+        "# Study 3 - summary (target-core grouping, wsd)", "",
         "Final = baseline -> 3a -> 3b (wsd) -> 3c -> 3d -> 3e (method a). 300 K and "
         "360 K both use the itrs-lstp cells (CACTI, simulated); at 360 K only the "
         "leakage changes (read/write/access stay the same).",
@@ -128,9 +128,9 @@ def main():
         "Limitation (clock frequency): LSTP SRAM access time 1.08366 ns > 0.5 ns at "
         "2 GHz (single-cycle max clock ~0.92 GHz, RF ~1.56 GHz); t_inf keeps F = 2 GHz.",
         "",
-        "## Main: 300 K, itrs-lstp", "",
+        "## 300 K, itrs-lstp", "",
     ] + tbl("stages") + [
-        "", "## Sensitivity: 360 K, itrs-lstp", "",
+        "", "## 360 K, itrs-lstp", "",
     ] + tbl("stages_360K") + [""]
 
     q = json.loads((MAIN / "study3_3e_queue.json").read_text(encoding="utf-8"))

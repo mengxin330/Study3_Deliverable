@@ -264,8 +264,8 @@ core-pair 延迟下，目标核 c 的所有目标共享同一个 D[源核, c]，
 
 ## 5. 报告
 
-**5.1 汇总表** —— 主配置（target-core grouping、wsd），µJ/推理，每个阶段（3e 把两种读法
-a、b 都列）：
+**5.1 汇总表（300 K，itrs-lstp）** —— target-core grouping、wsd，µJ/推理，每个阶段
+（3e 把两种读法 a、b 都列）：
 
 | 模型 | 权重 | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -278,7 +278,7 @@ a、b 都列）：
 
 （LIF/MC 没有延迟机制：3e-a = 3e-b = 3d。）
 
-**5.2 Sensitivity：360 K、itrs-lstp** —— 同一主配置、同样单元，只有漏电变：
+**5.2 Sensitivity（360 K，itrs-lstp）** —— 同一配置、同样单元，只有漏电变：
 
 | 模型 | 权重 | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b | reduction % | reduction × |
 |---|---|---|---|---|---|---|---|---|---|---|
