@@ -1,63 +1,89 @@
 ## 3a
 
-| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | comm | **total** |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| delay_model_B2bit | target_group | resident | - | 3.432 | 0.236 | 0.395 | 1.707 | 0.737 | 0.000 | 5.033 | 6.495 | **18.035** |
-| delay_model_B2bit | target_group | sram_r4 | - | 3.432 | 0.236 | 0.395 | 1.707 | 0.737 | 3.838 | 33.341 | 6.495 | **50.181** |
-| delay_model_B2bit | source_group | resident | - | 3.432 | 0.236 | 0.395 | 12.047 | 9.948 | 0.000 | 5.033 | 6.495 | **37.586** |
-| delay_model_B2bit | source_group | sram_r4 | - | 3.432 | 0.236 | 0.395 | 12.047 | 9.948 | 3.838 | 33.341 | 6.495 | **69.732** |
-| LIF | target_group | resident | - | 4.235 | 0.324 | 0.544 | 0.000 | 0.000 | 0.000 | 0.142 | 3.679 | **8.924** |
-| LIF | target_group | sram_r4 | - | 4.235 | 0.324 | 0.544 | 0.000 | 0.000 | 4.744 | 38.027 | 3.679 | **51.553** |
-| MC | target_group | resident | - | 4.716 | 2.591 | 4.108 | 0.000 | 0.000 | 0.000 | 1.379 | 4.807 | **17.602** |
-| MC | target_group | sram_r4 | - | 4.716 | 2.591 | 4.108 | 0.000 | 0.000 | 5.257 | 50.517 | 4.807 | **71.996** |
+| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | weight leak | comm | **total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay_model_B2bit | target_group | resident | - | 3.432 | 0.236 | 0.472 | 1.994 | 0.861 | 0.000 | 0.000 | 0.000492 | 6.495 | **13.490** |
+| delay_model_B2bit | target_group | sram_r4 | - | 3.432 | 0.236 | 0.472 | 1.994 | 0.861 | 4.483 | 0.000 | 0.000492 | 6.495 | **17.973** |
+| delay_model_B2bit | source_group | resident | - | 3.432 | 0.236 | 0.472 | 14.071 | 11.620 | 0.000 | 0.000 | 0.000492 | 6.495 | **36.327** |
+| delay_model_B2bit | source_group | sram_r4 | - | 3.432 | 0.236 | 0.472 | 14.071 | 11.620 | 4.483 | 0.000 | 0.000492 | 6.495 | **40.810** |
+| LIF | target_group | resident | - | 4.235 | 0.324 | 0.650 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000658 | 3.679 | **8.888** |
+| LIF | target_group | sram_r4 | - | 4.235 | 0.324 | 0.650 | 0.000 | 0.000 | 5.542 | 0.000 | 0.000658 | 3.679 | **14.430** |
+| MC | target_group | resident | - | 4.716 | 2.591 | 4.904 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000853 | 4.807 | **17.018** |
+| MC | target_group | sram_r4 | - | 4.716 | 2.591 | 4.904 | 0.000 | 0.000 | 6.140 | 0.000 | 0.000853 | 4.807 | **23.158** |
 
 ## 3b
 
-| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | comm | **total** |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.236 | 0.079 | 1.707 | 0.143 | 0.000 | 5.905 | 6.495 | **17.996** |
-| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.236 | 0.079 | 0.331 | 0.143 | 0.000 | 5.921 | 6.495 | **16.637** |
-| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.236 | 0.079 | 1.707 | 0.143 | 3.838 | 34.213 | 6.495 | **50.142** |
-| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.236 | 0.079 | 0.331 | 0.143 | 3.838 | 34.229 | 6.495 | **48.783** |
-| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.236 | 0.079 | 12.047 | 1.931 | 0.000 | 5.905 | 6.495 | **30.124** |
-| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.236 | 0.079 | 2.338 | 1.931 | 0.000 | 5.921 | 6.495 | **20.431** |
-| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.236 | 0.079 | 12.047 | 1.931 | 3.838 | 34.213 | 6.495 | **62.269** |
-| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.236 | 0.079 | 2.338 | 1.931 | 3.838 | 34.229 | 6.495 | **52.577** |
-| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.324 | 0.108 | 0.000 | 0.000 | 0.000 | 0.900 | 3.679 | **9.247** |
-| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.324 | 0.108 | 0.000 | 0.000 | 4.744 | 38.786 | 3.679 | **51.876** |
-| MC | target_group | resident | ws (=wsd) | 4.716 | 2.591 | 0.818 | 0.000 | 0.000 | 0.000 | 2.171 | 4.807 | **15.103** |
-| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 2.591 | 0.818 | 0.000 | 0.000 | 5.257 | 51.309 | 4.807 | **69.497** |
+| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | weight leak | comm | **total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.236 | 0.094 | 1.994 | 0.170 | 0.000 | 0.000 | 0.000492 | 6.495 | **12.421** |
+| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.236 | 0.094 | 0.394 | 0.170 | 0.000 | 0.000 | 0.000492 | 6.495 | **10.821** |
+| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.236 | 0.094 | 1.994 | 0.170 | 4.483 | 0.000 | 0.000492 | 6.495 | **16.904** |
+| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.236 | 0.094 | 0.394 | 0.170 | 4.483 | 0.000 | 0.000492 | 6.495 | **15.304** |
+| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.236 | 0.094 | 14.071 | 2.294 | 0.000 | 0.000 | 0.000492 | 6.495 | **26.623** |
+| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.236 | 0.094 | 2.777 | 2.294 | 0.000 | 0.000 | 0.000492 | 6.495 | **15.329** |
+| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.236 | 0.094 | 14.071 | 2.294 | 4.483 | 0.000 | 0.000492 | 6.495 | **31.106** |
+| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.236 | 0.094 | 2.777 | 2.294 | 4.483 | 0.000 | 0.000492 | 6.495 | **19.812** |
+| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.324 | 0.130 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000658 | 3.679 | **8.368** |
+| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.324 | 0.130 | 0.000 | 0.000 | 5.542 | 0.000 | 0.000658 | 3.679 | **13.910** |
+| MC | target_group | resident | ws (=wsd) | 4.716 | 2.591 | 0.980 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000853 | 4.807 | **13.095** |
+| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 2.591 | 0.980 | 0.000 | 0.000 | 6.140 | 0.000 | 0.000853 | 4.807 | **19.235** |
 
 ## 3c
 
-| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | comm | **total** |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.178 | 0.060 | 1.707 | 0.143 | 0.000 | 5.905 | 6.495 | **17.920** |
-| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.178 | 0.060 | 0.331 | 0.143 | 0.000 | 5.921 | 6.495 | **16.561** |
-| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.178 | 0.060 | 1.707 | 0.143 | 3.838 | 34.213 | 6.495 | **50.066** |
-| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.178 | 0.060 | 0.331 | 0.143 | 3.838 | 34.229 | 6.495 | **48.706** |
-| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.178 | 0.060 | 12.047 | 1.931 | 0.000 | 5.905 | 6.495 | **30.047** |
-| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.178 | 0.060 | 2.338 | 1.931 | 0.000 | 5.921 | 6.495 | **20.355** |
-| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.178 | 0.060 | 12.047 | 1.931 | 3.838 | 34.213 | 6.495 | **62.193** |
-| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.178 | 0.060 | 2.338 | 1.931 | 3.838 | 34.229 | 6.495 | **52.501** |
-| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.244 | 0.082 | 0.000 | 0.000 | 0.000 | 0.900 | 3.679 | **9.140** |
-| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.244 | 0.082 | 0.000 | 0.000 | 4.744 | 38.786 | 3.679 | **51.770** |
-| MC | target_group | resident | ws (=wsd) | 4.716 | 1.953 | 0.617 | 0.000 | 0.000 | 0.000 | 2.171 | 4.807 | **14.264** |
-| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 1.953 | 0.617 | 0.000 | 0.000 | 5.257 | 51.309 | 4.807 | **68.658** |
+| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | weight leak | comm | **total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.170 | 0.000 | 0.000 | 0.000492 | 6.495 | **12.341** |
+| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 0.000 | 0.000 | 0.000492 | 6.495 | **10.741** |
+| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.170 | 4.483 | 0.000 | 0.000492 | 6.495 | **16.824** |
+| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 4.483 | 0.000 | 0.000492 | 6.495 | **15.224** |
+| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.178 | 0.072 | 14.071 | 2.294 | 0.000 | 0.000 | 0.000492 | 6.495 | **26.543** |
+| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.178 | 0.072 | 2.777 | 2.294 | 0.000 | 0.000 | 0.000492 | 6.495 | **15.249** |
+| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.178 | 0.072 | 14.071 | 2.294 | 4.483 | 0.000 | 0.000492 | 6.495 | **31.026** |
+| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 2.777 | 2.294 | 4.483 | 0.000 | 0.000492 | 6.495 | **19.732** |
+| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.244 | 0.098 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000658 | 3.679 | **8.256** |
+| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.244 | 0.098 | 0.000 | 0.000 | 5.542 | 0.000 | 0.000658 | 3.679 | **13.798** |
+| MC | target_group | resident | ws (=wsd) | 4.716 | 1.953 | 0.739 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000853 | 4.807 | **12.216** |
+| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 1.953 | 0.739 | 0.000 | 0.000 | 6.140 | 0.000 | 0.000853 | 4.807 | **18.356** |
 
 ## 3d
 
-| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | comm | **total** |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.178 | 0.060 | 1.707 | 0.143 | 0.000 | 5.905 | 4.058 | **15.483** |
-| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.178 | 0.060 | 0.331 | 0.143 | 0.000 | 5.921 | 4.058 | **14.124** |
-| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.178 | 0.060 | 1.707 | 0.143 | 3.838 | 34.213 | 4.058 | **47.629** |
-| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.178 | 0.060 | 0.331 | 0.143 | 3.838 | 34.229 | 4.058 | **46.269** |
-| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.178 | 0.060 | 12.047 | 1.931 | 0.000 | 5.905 | 4.058 | **27.610** |
-| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.178 | 0.060 | 2.338 | 1.931 | 0.000 | 5.921 | 4.058 | **17.918** |
-| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.178 | 0.060 | 12.047 | 1.931 | 3.838 | 34.213 | 4.058 | **59.756** |
-| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.178 | 0.060 | 2.338 | 1.931 | 3.838 | 34.229 | 4.058 | **50.064** |
-| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.244 | 0.082 | 0.000 | 0.000 | 0.000 | 0.900 | 1.727 | **7.188** |
-| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.244 | 0.082 | 0.000 | 0.000 | 4.744 | 38.786 | 1.727 | **49.817** |
-| MC | target_group | resident | ws (=wsd) | 4.716 | 1.953 | 0.617 | 0.000 | 0.000 | 0.000 | 2.171 | 1.976 | **11.433** |
-| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 1.953 | 0.617 | 0.000 | 0.000 | 5.257 | 51.309 | 1.976 | **65.827** |
+| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | weight leak | comm | **total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.170 | 0.000 | 0.000 | 0.000492 | 4.058 | **9.904** |
+| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 0.000 | 0.000 | 0.000492 | 4.058 | **8.304** |
+| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.170 | 4.483 | 0.000 | 0.000492 | 4.058 | **14.387** |
+| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 4.483 | 0.000 | 0.000492 | 4.058 | **12.787** |
+| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.178 | 0.072 | 14.071 | 2.294 | 0.000 | 0.000 | 0.000492 | 4.058 | **24.106** |
+| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.178 | 0.072 | 2.777 | 2.294 | 0.000 | 0.000 | 0.000492 | 4.058 | **12.812** |
+| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.178 | 0.072 | 14.071 | 2.294 | 4.483 | 0.000 | 0.000492 | 4.058 | **28.589** |
+| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 2.777 | 2.294 | 4.483 | 0.000 | 0.000492 | 4.058 | **17.295** |
+| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.244 | 0.098 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000658 | 1.727 | **6.304** |
+| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.244 | 0.098 | 0.000 | 0.000 | 5.542 | 0.000 | 0.000658 | 1.727 | **11.846** |
+| MC | target_group | resident | ws (=wsd) | 4.716 | 1.953 | 0.739 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000853 | 1.976 | **9.385** |
+| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 1.953 | 0.739 | 0.000 | 0.000 | 6.140 | 0.000 | 0.000853 | 1.976 | **15.525** |
+
+## 3e
+
+| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | weight leak | comm | **total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay_model_B2bit | target_group | resident | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.209 | 0.000 | 0.000 | 0.000492 | 4.058 | **9.944** |
+| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.209 | 0.000 | 0.000 | 0.000492 | 4.058 | **8.344** |
+| delay_model_B2bit | target_group | sram_r4 | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.209 | 4.483 | 0.000 | 0.000492 | 4.058 | **14.427** |
+| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.209 | 4.483 | 0.000 | 0.000492 | 4.058 | **12.827** |
+| delay_model_B2bit | source_group | resident | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.209 | 0.000 | 0.000 | 0.000492 | 4.058 | **9.944** |
+| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.209 | 0.000 | 0.000 | 0.000492 | 4.058 | **8.344** |
+| delay_model_B2bit | source_group | sram_r4 | ws | 3.432 | 0.178 | 0.072 | 1.994 | 0.209 | 4.483 | 0.000 | 0.000492 | 4.058 | **14.427** |
+| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.209 | 4.483 | 0.000 | 0.000492 | 4.058 | **12.827** |
+| LIF | target_group | resident | ws (=wsd) | 4.235 | 0.244 | 0.098 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000658 | 1.727 | **6.304** |
+| LIF | target_group | sram_r4 | ws (=wsd) | 4.235 | 0.244 | 0.098 | 0.000 | 0.000 | 5.542 | 0.000 | 0.000658 | 1.727 | **11.846** |
+| MC | target_group | resident | ws (=wsd) | 4.716 | 1.953 | 0.739 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000853 | 1.976 | **9.385** |
+| MC | target_group | sram_r4 | ws (=wsd) | 4.716 | 1.953 | 0.739 | 0.000 | 0.000 | 6.140 | 0.000 | 0.000853 | 1.976 | **15.525** |
+
+## 3e-b
+
+| model | grouping | weights | 3b | syn | neuron | state | delay | window | wread | leak | weight leak | comm | **total** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| delay_model_B2bit | target_group | resident | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 0.000 | 0.000 | 0.000492 | 4.058 | **8.489** |
+| delay_model_B2bit | target_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 4.483 | 0.000 | 0.000492 | 4.058 | **12.972** |
+| delay_model_B2bit | source_group | resident | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 0.000 | 0.000 | 0.000492 | 4.058 | **8.489** |
+| delay_model_B2bit | source_group | sram_r4 | wsd | 3.432 | 0.178 | 0.072 | 0.394 | 0.170 | 4.483 | 0.000 | 0.000492 | 4.058 | **12.972** |

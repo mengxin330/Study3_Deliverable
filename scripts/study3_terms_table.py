@@ -3,8 +3,11 @@
 Reads results/study3_stages.json and writes
   results/study3_energy_terms.csv        (one row per model/config/stage)
   results/study3_energy_terms.md         (same, markdown)
-No configuration is marked as main: every grouping / 3b variant / weight case
-appears as its own rows.
+
+Columns: main 300 K LSTP prices. weight leakage is a separate column
+(weight_leak_uJ) in both weight cases; the two cases differ only in
+weight_read_uJ.  Stages: baseline, 3a, 3b/3c/3d (ws / wsd), 3e (method a) and
+3e-b (delay model, method b comparison).
 """
 import csv
 import json
@@ -15,8 +18,13 @@ ROOT = HERE.parent
 R = ROOT / "results"
 
 TERMS = ["synaptic_uJ", "neuron_uJ", "state_uJ", "delay_read_uJ",
-         "window_read_uJ", "weight_read_uJ", "leak_uJ", "comm_uJ", "total_uJ"]
-STAGES = ["baseline", "3a", "3b", "3c", "3d"]
+         "window_read_uJ", "weight_read_uJ", "leak_other_uJ",
+         "weight_leak_uJ", "comm_uJ", "total_uJ"]
+STAGES = ["baseline", "3a", "3b", "3c", "3d", "3e", "3e-b"]
+
+
+def leak_other(v):
+    return float(v.get("leak_sram_uJ", 0.0) + v.get("leak_rf_uJ", 0.0))
 
 
 def stage_rows(rec):
@@ -27,6 +35,11 @@ def stage_rows(rec):
         yield "3b", variant, rec["b3"][variant]
         yield "3c", variant, rec["c3"][variant]
         yield "3d", variant, rec["d3"][variant]
+        yield "3e", variant, rec["e3"][variant]
+    for variant in ("ws", "wsd"):
+        k = "b_" + variant
+        if k in rec["e3"]:
+            yield "3e-b", variant, rec["e3"][k]
 
 
 def main():
@@ -41,9 +54,13 @@ def main():
         for stage, variant, v in stage_rows(rec):
             row = dict(model=model, grouping=grouping, three_b=variant,
                        weights=wcase, stage=stage, label="projected")
-            for t in TERMS:
+            for t in ("synaptic_uJ", "neuron_uJ", "state_uJ",
+                      "delay_read_uJ", "window_read_uJ", "weight_read_uJ",
+                      "comm_uJ", "total_uJ"):
                 row[t] = float(v[t])
-            row["rf_count"] = v.get("rf_count", v.get("rf_count", ""))
+            row["leak_other_uJ"] = leak_other(v)
+            row["weight_leak_uJ"] = float(v["weight_leak_uJ"])
+            row["rf_count"] = v.get("rf_count", "")
             rows.append(row)
 
     fields = ["model", "grouping", "three_b", "weights", "stage"] + TERMS \
@@ -53,12 +70,15 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    # markdown: one section per (model, grouping, weights); 3b variant as rows
     lines = ["# Study 3 - energy term table (uJ per inference)", "",
              "All energy numbers in this table are **projected** (measured activity counts x "
              "simulated / characterized unit prices). Unit-price labels: SRAM and RF prices "
-             "= simulated (CACTI, 360 K); E_AC / E_MAC / E_HOP = characterized. SOP, spike, "
-             "event and hop counts = measured; t_inf = projected.", ""]
+             "= simulated (CACTI, 45 nm, 300 K, itrs-lstp, main); E_AC / E_MAC / E_HOP = "
+             "characterized. SOP, spike, event and hop counts = measured; t_inf = projected.",
+             "",
+             "The weight leakage is reported separately (`weight_leak_uJ`): the weights are "
+             "stored in BOTH weight cases; the two cases differ only in `weight_read_uJ`.",
+             ""]
     groups = {}
     for row in rows:
         g = (row["model"], row["grouping"], row["weights"])
@@ -68,12 +88,13 @@ def main():
         lines.append("")
         header = "| stage | 3b | " + " | ".join(
             ["syn", "neuron", "state", "delay", "window", "wread", "leak",
-             "comm", "**total**"]) + " |"
+             "weight leak", "comm", "**total**"]) + " |"
         lines.append(header)
         lines.append("|---|---|" + "---|" * len(TERMS))
         for r in rs:
             lines.append(f"| {r['stage']} | {r['three_b']} | " + " | ".join(
-                f"{r[t]:.3f}" for t in TERMS[:-1]) + f" | **{r['total_uJ']:.3f}** |")
+                f"{r[t]:.3f}" if t != "weight_leak_uJ" else f"{r[t]:.6f}"
+                for t in TERMS[:-1]) + f" | **{r['total_uJ']:.3f}** |")
         lines.append("")
     (R / "study3_energy_terms.md").write_text("\n".join(lines), encoding="utf-8")
 

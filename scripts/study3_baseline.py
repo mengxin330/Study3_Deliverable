@@ -41,10 +41,12 @@ T = 100
 N_CORES = 64
 R_REUSE = 4
 
-# Study 3 Step 2 unit prices (simulated, CACTI 7.0, 45 nm, 360 K)
-E_READ = 7.19637            # pJ / 64-bit word read
-E_WRITE = 7.39339           # pJ / 64-bit word write
-P_LEAK = 11.0621e-3 / 65536  # W / bit (8 KB bank at 360 K)
+# Study 3 Step 2 unit prices (simulated, CACTI 7.0, 45 nm)
+# main: 300 K, itrs-lstp cells (advisor email 6, Item 2)
+# sensitivity: 360 K, itrs-hp (results/unit_energies.json)
+E_READ = 8.40586            # pJ / 64-bit word read   (8 KB SRAM, 300 K, LSTP)
+E_WRITE = 9.00727           # pJ / 64-bit word write  (8 KB SRAM, 300 K, LSTP)
+P_LEAK = 0.000192114e-3 / 65536  # W / bit (8 KB bank, 300 K, LSTP) = 2.931e-12
 
 # cited unit prices (same values as Study 1's cited prices)
 E_AC = 0.9                  # pJ / synaptic op
@@ -205,8 +207,11 @@ def main():
         for gname in groupings:
             a = (dly_uJ[gname] if name == "delay_model_B2bit" else 0.0)
             b = (win_uJ[gname] if name == "delay_model_B2bit" else 0.0)
+            # weights are stored in BOTH weight cases; the two cases differ only
+            # in the weight read energy (advisor email 6, Item 2.3)
             cases = {
-                "resident": dict(weight_read_uJ=0.0, weight_bits=0),
+                "resident": dict(weight_read_uJ=0.0,
+                                 weight_bits=m["weights_bits"]),
                 "sram_r4": dict(weight_read_uJ=w_sram * E_READ / 1e6,
                                 weight_words_per_inference=w_sram,
                                 weight_bits=m["weights_bits"],
@@ -214,10 +219,13 @@ def main():
             }
             for cname, c in cases.items():
                 nwindow = len(np.unique(m["window_cores"]))
-                bits = (m["state_bits"] + m["delay_bits"]
-                        + m["window_bits_per_copy"] * nwindow
-                        + c["weight_bits"])
-                leak = bits * P_LEAK * t_inf_us
+                state_delay_window_bits = (
+                    m["state_bits"] + m["delay_bits"]
+                    + m["window_bits_per_copy"] * nwindow)
+                bits = state_delay_window_bits + c["weight_bits"]
+                leak_sram = state_delay_window_bits * P_LEAK * t_inf_us
+                leak_weights = c["weight_bits"] * P_LEAK * t_inf_us
+                leak = leak_sram + leak_weights
                 total = syn + neu + st + a + b + c["weight_read_uJ"] + leak \
                     + m["comm_uJ"]
                 key = f"{name}|{gname}|{cname}"
@@ -226,8 +234,10 @@ def main():
                     synaptic_uJ=syn, neuron_uJ=neu, state_uJ=st,
                     delay_read_uJ=a, window_read_uJ=b,
                     weight_read_uJ=c["weight_read_uJ"],
+                    leak_sram_uJ=leak_sram, weight_leak_uJ=leak_weights,
                     leak_uJ=leak, comm_uJ=m["comm_uJ"],
                     total_uJ=total, bits=bits,
+                    weight_bits=c["weight_bits"],
                     state_words_per_step=state_words_step,
                     t_inf_us=t_inf_us, sop=sop,
                 )
@@ -242,15 +252,16 @@ def main():
         "window": "one copy per hidden2 target core (54 x 15,104 bit = 815,616 bit)",
         "state": "clock-driven; 32-bit states, 2 per 64-bit word; per-core rounding sum_c ceil(k_c*d/2) = 271 (delay) / 373 (LIF) / 2816 (MC) words per step",
         "unit_prices": {
+            "main": "CACTI 7.0, 45 nm, 300 K, itrs-lstp cells (simulated)",
             "sram_read_pJ": E_READ, "sram_write_pJ": E_WRITE,
-            "sram_leak_W_per_bit_360K": P_LEAK,
+            "sram_leak_W_per_bit": P_LEAK,
             "E_AC_pJ": E_AC, "E_MAC_pJ": E_MAC,
-            "source": "CACTI 7.0, 45 nm, 360 K (simulated); E_AC/E_MAC cited, same values as Study 1",
+            "sensitivity": "360 K, itrs-hp: SRAM read 7.19637 / write 7.39339 pJ, leak 11.0621 mW per 8 KB (see results/unit_energies.json)",
         },
         "sop": "recomputed from the per-neuron spike counts of this run",
         "t_inf": "recomputed as (SOP + N*T*d_state) / (64 cores x 2 GHz)",
-        "weight_case_resident": "no weight read energy; weight bits not in the SRAM leak",
-        "weight_case_sram_r4": "weights in the SRAM of their TARGET core; strict per-synapse reuse: each weight (i,j) read ceil(u_i/4) times, u_i = spikes of source neuron i; R=4",
+        "weight_case_resident": "weights stored (their leakage is included, reported separately as weight_leak_uJ); no weight read energy",
+        "weight_case_sram_r4": "weights stored; strict per-synapse reuse: each weight (i,j) read ceil(u_i/4) times, u_i = spikes of source neuron i; R=4; both cases differ only in the weight read",
         "weight_packing": "packB only: per (source neuron, target core) group, k_c weights -> ceil(k_c/2) words per load (cross-core packing not allowed)",
         "baseline_delay": "per-synapse 6-bit table, 393,216 bit (B2's D+residual expanded); word counts from the mix90 k distribution",
         "delay_window_words": geom,
@@ -269,11 +280,12 @@ def main():
             for cname in ("resident", "sram_r4"):
                 v = out[f"{name}|{gname}|{cname}"]
                 print(f"%-9s %-12s %-8s syn %.3f neu %.3f st %.3f dly %7.3f "
-                      f"win %6.3f wr %6.3f leak %6.3f comm %.3f  TOTAL %8.3f"
+                      f"win %6.3f wr %6.3f leakS %.6f wleak %.6f comm %.3f "
+                      "TOTAL %8.3f"
                       % (name, gname, cname, v["synaptic_uJ"], v["neuron_uJ"],
                          v["state_uJ"], v["delay_read_uJ"], v["window_read_uJ"],
-                         v["weight_read_uJ"], v["leak_uJ"], v["comm_uJ"],
-                         v["total_uJ"]))
+                         v["weight_read_uJ"], v["leak_sram_uJ"],
+                         v["weight_leak_uJ"], v["comm_uJ"], v["total_uJ"]))
 
 
 if __name__ == "__main__":

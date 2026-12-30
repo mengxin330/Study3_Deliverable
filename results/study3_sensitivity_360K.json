@@ -1,0 +1,74 @@
+[
+  {
+    "model": "delay_model_B2bit",
+    "weights": "resident",
+    "baseline_uJ": 17.026259817207627,
+    "final_uJ": 8.343506067880302,
+    "reduction_pct": 50.996248398324575,
+    "reduction_x": 2.0406600868612075,
+    "baseline_360K_uJ": 50.58219612464309,
+    "final_360K_uJ": 38.3483858804658,
+    "reduction_360K_pct": 24.186000572278658,
+    "reduction_360K_x": 1.3190176056512732
+  },
+  {
+    "model": "delay_model_B2bit",
+    "weights": "sram_r4",
+    "baseline_uJ": 21.50927475060936,
+    "final_uJ": 12.826521001282034,
+    "reduction_pct": 40.367487281649716,
+    "reduction_x": 1.6769375537185391,
+    "baseline_360K_uJ": 54.4201656097742,
+    "final_360K_uJ": 42.18635536559691,
+    "reduction_360K_pct": 22.480288523745365,
+    "reduction_360K_x": 1.2899944813472557
+  },
+  {
+    "model": "LIF",
+    "weights": "resident",
+    "baseline_uJ": 8.887929888170799,
+    "final_uJ": 6.304107753739984,
+    "reduction_pct": 29.07113542681854,
+    "reduction_x": 1.4098632566833795,
+    "baseline_360K_uJ": 46.81029707290665,
+    "final_360K_uJ": 45.07415394550921,
+    "reduction_360K_pct": 3.7088914960172374,
+    "reduction_360K_x": 1.0385174867507505
+  },
+  {
+    "model": "LIF",
+    "weights": "sram_r4",
+    "baseline_uJ": 14.429829847367795,
+    "final_uJ": 11.846007712936983,
+    "reduction_pct": 17.906116439080108,
+    "reduction_x": 1.2181175461846974,
+    "baseline_360K_uJ": 51.55479229521186,
+    "final_360K_uJ": 49.81864916781442,
+    "reduction_360K_pct": 3.3675688526800336,
+    "reduction_360K_x": 1.0348492613990643
+  },
+  {
+    "model": "MC",
+    "weights": "resident",
+    "baseline_uJ": 17.01835946417171,
+    "final_uJ": 9.38504590566444,
+    "reduction_pct": 44.853404199020936,
+    "reduction_x": 1.8133485584657723,
+    "baseline_360K_uJ": 66.7411805301551,
+    "final_360K_uJ": 60.572403084112445,
+    "reduction_360K_pct": 9.242835378459443,
+    "reduction_360K_x": 1.1018413853826556
+  },
+  {
+    "model": "MC",
+    "weights": "sram_r4",
+    "baseline_uJ": 23.15847616548374,
+    "final_uJ": 15.52516260697647,
+    "reduction_pct": 32.96120825896242,
+    "reduction_x": 1.4916736624115694,
+    "baseline_360K_uJ": 71.9978171652907,
+    "final_360K_uJ": 65.82903971924803,
+    "reduction_360K_pct": 8.568006210355726,
+    "reduction_360K_x": 1.0937090602012678
+  }
+]

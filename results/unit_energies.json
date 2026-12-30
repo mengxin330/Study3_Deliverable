@@ -1,36 +1,67 @@
 {
   "study": "Study 3 Step 2 - unit energies",
   "process_nm": 45,
-  "tool": "CACTI 7.0, HewlettPackard/cacti (official; commit 1ffd8df) and PMSeitzer/cacti mirror; built with g++ 16.1 (msys64 ucrt64), run on Windows",
+  "tool": "CACTI 7.0, HewlettPackard/cacti (official; commit 1ffd8df); built with g++ 16.1 (msys64 ucrt64), run on Windows",
   "source": "https://github.com/HewlettPackard/cacti",
-  "source_note": "The two repositories differ only in nuca.cc; the HP-official outputs and the mirror outputs are identical (see cacti/*.official.out and cacti/*.out).",
+  "source_note": "Access energy / access time / leakage of the 8 KB SRAM and the 256 B RF, from CACTI configs in cacti/.",
   "cacti_configs": "cacti/",
-  "temperature_K": 360,
-  "temperature_note": "Adopted 360 K (~87 C): the CACTI sample-config default (cache.cfg) and close to the common 85 C leakage-spec temperature; conservative. 300 K values kept for sensitivity: access energy unchanged, leakage ~2.3x lower.",
   "label": "simulated",
   "note": "CACTI scratch-RAM ('ram' cache type, no tag array), 1 read-write port, block size 8 bytes (64-bit), associativity 1, 30:1:100000:100000:100000:100000 design objective, UCA bank count 1.",
-  "sram_8KB_64bit": {
-    "size_bytes": 8192,
-    "word_bytes": 8,
-    "word_bits": 64,
-    "temperature_K": 360,
-    "read_pJ_per_access": 7.19637,
-    "write_pJ_per_access": 7.39339,
-    "access_time_ns": 0.293631,
-    "leakage_mW_360K": 11.0621,
-    "leakage_mW_300K": 4.82461
+  "main": {
+    "temperature_K": 300,
+    "cell_type": "itrs-lstp",
+    "why": "advisor email 6, Item 2: 360 K + high-performance cells gives 168.8 nW/bit (14x the Study 1 value) and the weight leakage (~28 uJ) controls the total; use 300 K + low-standby-power cells (LSTP) as the main value.",
+    "sram_8KB_64bit": {
+      "read_pJ_per_access": 8.40586,
+      "write_pJ_per_access": 9.00727,
+      "access_time_ns": 1.08366,
+      "leakage_mW_per_bank": 0.000192114,
+      "leakage_W_per_bit": 2.931e-12
+    },
+    "register_file_256B": {
+      "read_pJ_per_access": 1.65919,
+      "write_pJ_per_access": 1.82097,
+      "access_time_ns": 0.640975,
+      "leakage_mW_per_bank": 6.58888e-06,
+      "leakage_W_per_bit": 3.217e-12,
+      "note": "modelled as CACTI scratch RAM 256 B (64-bit word); ~register-file proxy"
+    }
   },
-  "register_file_256B": {
-    "size_bytes": 256,
-    "word_bytes": 8,
-    "word_bits": 64,
+  "sensitivity_360K_hp": {
     "temperature_K": 360,
-    "read_pJ_per_access": 1.39656,
-    "write_pJ_per_access": 1.50818,
-    "access_time_ns": 0.16678,
-    "leakage_mW_360K": 0.383067,
-    "leakage_mW_300K": 0.16707,
-    "note": "modelled as CACTI scratch RAM 256 B (64-bit word); ~register-file proxy"
+    "cell_type": "itrs-hp",
+    "sram_8KB_64bit": {
+      "read_pJ_per_access": 7.19637,
+      "write_pJ_per_access": 7.39339,
+      "access_time_ns": 0.293631,
+      "leakage_mW_per_bank": 11.0621,
+      "leakage_W_per_bit": 1.688e-07
+    },
+    "register_file_256B": {
+      "read_pJ_per_access": 1.39656,
+      "write_pJ_per_access": 1.50818,
+      "access_time_ns": 0.16678,
+      "leakage_mW_per_bank": 0.383067,
+      "leakage_W_per_bit": 1.870e-07
+    }
+  },
+  "sensitivity_300K_hp": {
+    "temperature_K": 300,
+    "cell_type": "itrs-hp",
+    "sram_8KB_64bit": {
+      "read_pJ_per_access": 7.19637,
+      "write_pJ_per_access": 7.39339,
+      "access_time_ns": 0.293631,
+      "leakage_mW_per_bank": 4.82461,
+      "leakage_W_per_bit": 7.361e-08
+    },
+    "register_file_256B": {
+      "read_pJ_per_access": 1.39656,
+      "write_pJ_per_access": 1.50818,
+      "access_time_ns": 0.16678,
+      "leakage_mW_per_bank": 0.16707,
+      "leakage_W_per_bit": 8.157e-08
+    }
   },
   "compare_study1_prices": {
     "E_ACC_pJ": 10.0,

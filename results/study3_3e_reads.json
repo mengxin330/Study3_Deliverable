@@ -1,0 +1,45 @@
+{
+  "nsamples": 2264,
+  "T": 100,
+  "cores": 54,
+  "target_cores_delay_mechanism": 54,
+  "target_cores_packets": 53,
+  "a_per_step_per_core": {
+    "src_D": 6,
+    "src_window_words_total_per_step": 238,
+    "tgt_residual_words_total_per_step": 2048,
+    "tgt_residual_window_words_total_per_step": 1024
+  },
+  "a_total_words_per_inference": {
+    "src_D": 32400.0,
+    "src_window": 23800.0,
+    "tgt_residual": 204800.0,
+    "tgt_residual_window": 102400.0,
+    "total": 363400.0
+  },
+  "b_total_words_per_inference": {
+    "queue_write": 64285.241607773845,
+    "queue_read": 47266.180653710246,
+    "queue_write_plus_read": 111551.42226148408,
+    "src_D": 32400.0,
+    "tgt_residual": 204800.0,
+    "tgt_residual_window": 102400.0,
+    "total": 451151.4222614841
+  },
+  "b_entries_per_inference": {
+    "written": 253271.30565371024,
+    "read": 182537.60291519435
+  },
+  "b_queue_peak_entries": {
+    "max": 10970.0,
+    "mean": 1698.139184306507,
+    "max_words": 2743.0
+  },
+  "_notes": {
+    "timing": "send = t0 + 1 + D[target, source]; residual 0..3 at target",
+    "packing": "delay reads and window reads packed separately; delay reads and queue entries packed separately; ceil per (core, step)",
+    "targets": "54 for the delay mechanism (incl. source core itself); 53 for packets (self = no packet, comm unchanged)",
+    "method_b_data": "real h2 spike trains, per sample/source core/step; source D read is clock-driven (per step per core, 6 words)",
+    "method_a_data": "clock-driven; every time step identical, values per core from the real k_c"
+  }
+}

@@ -16,9 +16,9 @@ ROOT = HERE.parent
 R = ROOT / "results"
 FIGS = ROOT / "figs"
 
-STAGES = ["baseline", "3a", "3b", "3c", "3d"]
+STAGES = ["baseline", "3a", "3b", "3c", "3d", "3e"]
 STAGE_LABEL = {"baseline": "baseline", "3a": "after 3a", "3b": "after 3b",
-               "3c": "after 3c", "3d": "after 3d"}
+               "3c": "after 3c", "3d": "after 3d", "3e": "after 3e"}
 
 
 def get_stage(rec, label, variant):
@@ -32,6 +32,8 @@ def get_stage(rec, label, variant):
         return rec["c3"][variant]
     if label == "3d":
         return rec["d3"][variant]
+    if label == "3e":
+        return rec["e3"][variant]
     raise KeyError(label)
 
 
@@ -54,9 +56,9 @@ def plot_one(rec, variant, title, path):
                     va="top", fontsize=8,
                     color="#1a7f37" if d < 0 else "#b3261e")
         prev = v
-    ax.plot(range(5), vals, marker="o", color="black", lw=1, zorder=4,
-            markersize=3)
-    ax.set_xticks(range(5))
+    ax.plot(range(len(STAGES)), vals, marker="o", color="black", lw=1,
+            zorder=4, markersize=3)
+    ax.set_xticks(range(len(STAGES)))
     ax.set_xticklabels([STAGE_LABEL[s] for s in STAGES], fontsize=9)
     ax.set_ylabel("energy per inference (uJ)")
     ax.set_ylim(0, max(vals) * 1.22)
