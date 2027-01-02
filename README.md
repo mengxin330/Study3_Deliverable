@@ -250,7 +250,11 @@ local, no packet).
 - **Window storage**: one window at each source core (k_s × 59 bit = 15,104 bit
   in total) + a 4-slot residual window at each target core (4 × 256 bit ×
   54 = 55,296 bit) = **70,400 bit**; the 54 full copies (815,616 bit) are
-  removed. Delay table unchanged (148,568 bit).
+  removed. Delay table unchanged (148,568 bit). This is the main gain of 3e:
+  window storage drops from 815,616 bit to 70,400 bit (91.4 % less, ×11.6).
+  3e does not reduce the total energy, because the leakage saving is tiny with
+  LSTP cells: 3d → 3e-a saves only 0.00007 µJ of leakage, while the extra
+  source-window reads add 0.039 µJ (3e-a is +0.47 % above 3d).
 - **Window and delay reads**: two methods (counts per core × per time step;
   delay reads and window reads packed separately, delay reads and queue entries
   never share a word):
@@ -333,7 +337,8 @@ inference; each stage cell is: total (reduction vs baseline, % / ×):
 (LIF/MC have no delay mechanism: 3e-a = 3e-b = 3d.)
 
 **5.2 Sensitivity (360 K, itrs-lstp)** — same configuration, same cells, only
-the leakage changes:
+the leakage changes. With LSTP cells, 360 K changes the totals by at most
+0.13 % (0.03–0.13 % across the table).
 
 | model | weights | baseline | 3a | 3b | 3c | 3d | 3e-a | 3e-b |
 |---|---|---|---|---|---|---|---|---|
@@ -398,7 +403,9 @@ leakage is a separate line); the two cases differ only in the weight read.
   method b replaces the source window.
 - `t_inf` uses F = 2 GHz (Study 1 setting); the LSTP access time (1.084 ns) is
   a clock-frequency limitation: single-cycle access would cap the clock at
-  ~0.92 GHz (SRAM) / ~1.56 GHz (RF) (see Section 1).
+  ~0.92 GHz (SRAM) / ~1.56 GHz (RF) (see Section 1). This change has almost no
+  effect on the energy: only leakage scales with t_inf, and at 0.9228 GHz the
+  totals increase by at most ~0.013 %.
 - All energies are per inference (mean over the 2,264 test samples).
 
 ## 7. Files and reproduction
