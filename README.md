@@ -250,8 +250,8 @@ local, no packet).
 - **Window storage**: one window at each source core (k_s × 59 bit = 15,104 bit
   in total) + a 4-slot residual window at each target core (4 × 256 bit ×
   54 = 55,296 bit) = **70,400 bit**; the 54 full copies (815,616 bit) are
-  removed. Delay table unchanged (148,568 bit). This is the main gain of 3e:
-  window storage drops from 815,616 bit to 70,400 bit (91.4 % less, ×11.6).
+  removed. Delay table unchanged (148,568 bit). **This is the main gain of 3e:
+  window storage drops from 815,616 bit to 70,400 bit (91.4 % less, ×11.6).**
   3e does not reduce the total energy, because the leakage saving is tiny with
   LSTP cells: 3d → 3e-a saves only 0.00007 µJ of leakage, while the extra
   source-window reads add 0.039 µJ (3e-a is +0.47 % above 3d).
