@@ -247,14 +247,16 @@ cores (including the source core itself — the local connections still go
 through the delay mechanism); the packet count stays 53 target cores (self =
 local, no packet).
 
-- **Window storage**: one window at each source core (k_s × 59 bit = 15,104 bit
-  in total) + a 4-slot residual window at each target core (4 × 256 bit ×
-  54 = 55,296 bit) = **70,400 bit**; the 54 full copies (815,616 bit) are
-  removed. Delay table unchanged (148,568 bit). **This is the main gain of 3e:
-  window storage drops from 815,616 bit to 70,400 bit (91.4 % less, ×11.6).**
-  3e does not reduce the total energy, because the leakage saving is tiny with
-  LSTP cells: 3d → 3e-a saves only 0.00007 µJ of leakage, while the extra
-  source-window reads add 0.039 µJ (3e-a is +0.47 % above 3d).
+#### Main gain of 3e: window storage
+
+**Window storage drops from 815,616 bit (54 full copies) to 70,400 bit — 91.4 %
+less (×11.6)**: one window at each source core (k_s × 59 bit = 15,104 bit
+total) + a 4-slot residual window at each target core (4 × 256 bit ×
+54 = 55,296 bit). The delay table is unchanged (148,568 bit). 3e does not
+reduce the total energy, because the leakage saving is tiny with LSTP cells
+(3d → 3e-a saves only 0.00007 µJ, while the extra source-window reads add
+0.039 µJ; 3e-a is +0.47 % above 3d).
+
 - **Window and delay reads**: two methods (counts per core × per time step;
   delay reads and window reads packed separately, delay reads and queue entries
   never share a word):
